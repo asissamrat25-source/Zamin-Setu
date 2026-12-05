@@ -1,0 +1,6 @@
+{
+  "name": "Bihar Zameen Setu",
+  "description": "Bihar land records portal guide, Panji-II, Apna Khata, Dakhil-Kharij, online registry tools, laggi land unit converter, stamp duty calculator, and plot/home buy-sell helper.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

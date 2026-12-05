@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Bihar Zameen Setu</string>
+    <string name="app_name_hi">बिहार जमीन सेतु</string>
+    <string name="app_tagline_hi">सुरक्षित भूमि • समृद्ध बिहार</string>
+    <string name="app_tagline_en">Safe Land • Prosperous Bihar</string>
+    <string name="cd_brand_logo">Bihar Zameen Setu Logo</string>
+    <string name="cd_language_toggle">Switch Language Hindi or English</string>
+    <string name="cd_disclaimer_info">App Disclaimer and Source Information</string>
+    <string name="cd_back">Navigate Back</string>
+    <string name="cd_open_external">Open in External Browser</string>
+    <string name="cd_reload_page">Reload Portal Page</string>
+    <string name="cd_share_card">Share Property Deal Card</string>
+    <string name="disclaimer_title_hi">महत्वपूर्ण सूचना (अस्वीकरण)</string>
+    <string name="disclaimer_title_en">Important Notice (Disclaimer)</string>
+    <string name="disclaimer_body_hi">बिहार जमीन सेतु एक स्वतंत्र नागरिक-सहायता ऐप है और इसका बिहार सरकार या राजस्व एवं भूमि सुधार विभाग से कोई आधिकारिक संबंध नहीं है। यह ऐप केवल आधिकारिक सरकारी पोर्टलों (biharbhumi.bihar.gov.in, bhumijankari.bihar.gov.in, rera.bihar.gov.in) तक आसान पहुँच और भूमि गणना की सुविधा प्रदान करता है।</string>
+    <string name="disclaimer_body_en">Bihar Zameen Setu is an independent citizen utility app and is NOT affiliated with, endorsed by, or representing the Government of Bihar or the Revenue &amp; Land Reforms Department. All land record services open directly from official public Bihar government portals (biharbhumi.bihar.gov.in, bhumijankari.bihar.gov.in, rera.bihar.gov.in).</string>
+</resources>

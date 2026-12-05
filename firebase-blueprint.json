@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Buyer, seller, or property dealer profile in Bihar Zameen Setu. Contains PII restricted to owner and admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID" },
+        "fullName": { "type": "string", "description": "User full name (1-80 chars)" },
+        "phone": { "type": "string", "description": "Mobile/WhatsApp number (0-20 chars)" },
+        "email": { "type": "string", "description": "Email address (0-120 chars)" },
+        "district": { "type": "string", "description": "Selected Bihar district (1-80 chars)" },
+        "userRole": { "type": "string", "enum": ["BUYER", "SELLER", "DEALER", "BOTH"], "description": "Marketplace persona" },
+        "address": { "type": "string", "description": "Village/Post/Thana address (0-200 chars)" },
+        "about": { "type": "string", "description": "Bio or land buying/selling requirement (0-400 chars)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "fullName", "phone", "email", "district", "userRole", "address", "about", "createdAt", "updatedAt"]
+    },
+    "SavedProperty": {
+      "title": "SavedProperty",
+      "description": "User-saved favorite land listing stored under users/{userId}/savedProperties/{propertyId}.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string", "description": "Referenced property document ID" },
+        "propertyTitle": { "type": "string", "description": "Snapshot title of the saved property" },
+        "district": { "type": "string", "description": "District of the saved property" },
+        "priceText": { "type": "string", "description": "Formatted asking price" },
+        "areaText": { "type": "string", "description": "Area text" },
+        "savedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["propertyId", "propertyTitle", "district", "priceText", "areaText", "savedAt"]
+    },
+    "PropertyListing": {
+      "title": "PropertyListing",
+      "description": "Land, plot, or house listing submitted by a seller across Bihar's 38 districts.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "description": "Seller Firebase Auth UID" },
+        "title": { "type": "string", "description": "Listing title (3-160 chars)" },
+        "propertyType": { "type": "string", "description": "Category (Residential Plot, Agricultural, Commercial, etc.)" },
+        "facing": { "type": "string", "description": "Plot facing direction" },
+        "district": { "type": "string", "description": "Bihar district" },
+        "subdivision": { "type": "string", "description": "Subdivision / Anumandal" },
+        "block": { "type": "string", "description": "Block / Anchal" },
+        "mauja": { "type": "string", "description": "Mauza / Village" },
+        "khata": { "type": "string", "description": "Khata number" },
+        "khesra": { "type": "string", "description": "Khesra / Plot number" },
+        "areaText": { "type": "string", "description": "Total area description (e.g. 2 Kattha)" },
+        "priceText": { "type": "string", "description": "Formatted asking price" },
+        "priceNumeric": { "type": "integer", "description": "Numeric price in INR for sorting" },
+        "negotiable": { "type": "boolean", "description": "Whether asking price is negotiable" },
+        "roadDistance": { "type": "string", "description": "Distance from main road" },
+        "roadType": { "type": "string", "description": "Road surface type" },
+        "roadWidth": { "type": "string", "description": "Approach road width" },
+        "pathAccess": { "type": "string", "description": "Access path details" },
+        "landmark": { "type": "string", "description": "Nearby landmark" },
+        "amenities": { "type": "array", "description": "Up to 10 amenities tags" },
+        "boundaryNorth": { "type": "string", "description": "Chauhaddi North" },
+        "boundarySouth": { "type": "string", "description": "Chauhaddi South" },
+        "boundaryEast": { "type": "string", "description": "Chauhaddi East" },
+        "boundaryWest": { "type": "string", "description": "Chauhaddi West" },
+        "notes": { "type": "string", "description": "Additional property notes" },
+        "mapLink": { "type": "string", "description": "Optional Google Maps URL" },
+        "sellerName": { "type": "string", "description": "Seller display name" },
+        "sellerPhone": { "type": "string", "description": "Seller contact phone" },
+        "status": { "type": "string", "enum": ["PENDING", "VERIFIED", "REJECTED", "SOLD"], "description": "Verification status" },
+        "rejectReason": { "type": "string", "description": "Optional rejection reason from admin" },
+        "verifiedChecksCount": { "type": "integer", "description": "Number of verification checks passed (0-6)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "sellerId", "title", "propertyType", "facing", "district", "subdivision", "block",
+        "mauja", "khata", "khesra", "areaText", "priceText", "priceNumeric", "negotiable",
+        "roadDistance", "roadType", "roadWidth", "pathAccess", "landmark", "amenities",
+        "boundaryNorth", "boundarySouth", "boundaryEast", "boundaryWest", "notes", "mapLink",
+        "sellerName", "sellerPhone", "status", "rejectReason", "verifiedChecksCount",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "BuyerLead": {
+      "title": "BuyerLead",
+      "description": "Buyer callback inquiry sent for a specific property listing.",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string", "description": "Buyer Firebase Auth UID" },
+        "sellerId": { "type": "string", "description": "Property seller UID" },
+        "propertyId": { "type": "string", "description": "Referenced property document ID" },
+        "propertyTitle": { "type": "string", "description": "Title of the property" },
+        "buyerName": { "type": "string", "description": "Buyer name" },
+        "buyerPhone": { "type": "string", "description": "Buyer phone number" },
+        "message": { "type": "string", "description": "Buyer inquiry message" },
+        "status": { "type": "string", "enum": ["NEW", "CONTACTED", "CLOSED"], "description": "Lead follow-up state" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["buyerId", "sellerId", "propertyId", "propertyTitle", "buyerName", "buyerPhone", "message", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private buyer/seller user profile isolated to the owning user and admin."
+    },
+    "/users/{userId}/savedProperties/{propertyId}": {
+      "schema": { "$ref": "#/entities/SavedProperty" },
+      "description": "User's bookmarked/saved land listings."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/PropertyListing" },
+      "description": "Shared Bihar land marketplace listings with verification workflow."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/BuyerLead" },
+      "description": "Buyer inquiries and callback requests scoped to buyer, seller, and admin."
+    }
+  }
+}

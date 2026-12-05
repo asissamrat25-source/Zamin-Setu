@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>बिहार जमीन सेतु (Bihar Zameen Setu)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif; transition: background-color 0.25s, color 0.25s; padding-bottom: 84px; }
+        .glass-header { background: linear-gradient(135deg, #064e3b 0%, #0f766e 60%, #1e3a8a 100%); }
+        .dark .glass-header { background: linear-gradient(135deg, #022c22 0%, #0f172a 60%, #172554 100%); }
+        .card-hover { transition: all 0.2s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -8px rgba(15, 118, 110, 0.22); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { background: radial-gradient(1200px 500px at 50% -100px, rgba(15,118,110,.14), transparent), #f8fafc; padding-bottom: 110px; }
+        .dark body, body.dark { background: #020617; }
+        .glass-header { border-bottom: 2px solid #fbbf24; box-shadow: 0 10px 30px -12px rgba(2,44,34,.5); }
+        .bg-white.rounded-2xl, .dark .bg-slate-900.rounded-2xl { box-shadow: 0 10px 30px -14px rgba(2,44,34,.22); }
+        nav.fixed { left: 10px !important; right: 10px !important; bottom: 10px !important; border-radius: 22px; border: 1px solid rgba(15,118,110,.25) !important; box-shadow: 0 14px 40px -10px rgba(2,44,34,.45) !important; }
+        nav.fixed .nav-pill { font-size: 10px !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+        nav.fixed .nav-pill.bg-emerald-700 { background: linear-gradient(135deg,#059669,#0f766e) !important; }
+        .hero { background: linear-gradient(135deg,#064e3b 0%,#0f766e 55%,#1e3a8a 100%); position: relative; overflow: hidden; }
+        .hero::after { content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; background: radial-gradient(circle,#fbbf2488,transparent 70%); }
+        .gold-btn { background: linear-gradient(135deg,#fde68a,#f59e0b); color:#422006; }
+        .price-grad { background: linear-gradient(135deg,#047857,#0f766e); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        .card-hover:hover { transform: translateY(-3px); }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; color: black !important; padding-bottom: 0; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+
+    <!-- CLEAN HEADER -->
+    <header class="glass-header text-white shadow-md sticky top-0 z-40 no-print">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3" onclick="logoTap()">
+                <div class="bg-amber-400 text-emerald-950 p-2 rounded-xl shadow">
+                    <i data-lucide="landmark" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight" data-i18n="appTitle">बिहार जमीन सेतु</h1>
+                    <p class="text-[11px] sm:text-xs text-emerald-100" data-i18n="appSubtitle">पंजी-II • अपना खाता • दाखिल-खारिज • ज़मीन खरीद-बिक्री</p>
+                </div>
+            </div>
+
+            <!-- Controls: WhatsApp, Language, Day/Dark Mode -->
+            <div class="flex items-center gap-2">
+                <a href="https://wa.me/917903492789?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%AC%E0%A4%BF%E0%A4%B9%E0%A4%BE%E0%A4%B0%20%E0%A4%9C%E0%A4%AE%E0%A5%80%E0%A4%A8%20%E0%A4%B8%E0%A5%87%E0%A4%A4%E0%A5%81%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%A4%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold px-3 py-1.5 rounded-xl text-xs shadow flex items-center gap-1.5 transition">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>7903492789</span>
+                </a>
+
+                <div class="flex items-center bg-slate-900/40 border border-white/15 rounded-xl px-2 py-1">
+                    <i data-lucide="globe" class="w-3.5 h-3.5 text-amber-300 mr-1"></i>
+                    <select id="languageSelector" onchange="changeLanguage(this.value)" class="bg-transparent text-xs font-bold text-white outline-none cursor-pointer">
+                        <option value="hi" class="text-slate-900">हिन्दी</option>
+                        <option value="en" class="text-slate-900">English</option>
+                        <option value="bho" class="text-slate-900">भोजपुरी</option>
+                        <option value="mai" class="text-slate-900">मैथिली</option>
+                        <option value="ur" class="text-slate-900">اردو</option>
+                    </select>
+                </div>
+
+                <button onclick="openSection('admin')" title="एडमिन" class="bg-amber-400/90 hover:bg-amber-300 text-emerald-950 p-2 rounded-xl text-xs font-extrabold flex items-center gap-1">🔒<span class="hidden sm:inline">एडमिन</span></button>
+
+                <button onclick="openSection('admin')" title="Admin" class="bg-slate-900/40 hover:bg-slate-900/60 border border-white/15 p-2 rounded-xl text-amber-300 transition"><i data-lucide="shield-check" class="w-4 h-4"></i></button>
+
+                <button onclick="toggleDarkMode()" id="themeToggleBtn" class="bg-slate-900/40 hover:bg-slate-900/60 border border-white/15 p-2 rounded-xl text-amber-300 transition flex items-center gap-1 text-xs font-bold">
+                    <i data-lucide="moon" id="themeIcon" class="w-4 h-4"></i>
+                    <span id="themeLabel" class="hidden sm:inline">डार्क मोड</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA (SECTIONS CONTROLLED BY BOTTOM SLIDE DOCK) -->
+    <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+
+        <!-- SECTION 1: PANJI-II, APNA KHATA & MUTATION (पंजी देखें) -->
+        <section id="sec-panji" class="app-section space-y-6">
+            <div class="hero rounded-3xl text-white p-6 sm:p-8 shadow-xl no-print">
+                <span class="inline-block text-[11px] font-bold bg-amber-400 text-emerald-950 px-3 py-1 rounded-full mb-3">⭐ बिहार का भरोसेमंद ज़मीन प्लेटफ़ॉर्म</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight relative z-10">ज़मीन खरीदें-बेचें,<br><span class="text-amber-300">पूरी जाँच के साथ</span></h2>
+                <p class="text-sm text-emerald-100 mt-2 max-w-md relative z-10">नक्शा, Google Map लोकेशन, रास्ते की पूरी जानकारी और दस्तावेज़ जाँच — सब एक जगह।</p>
+                <div class="flex flex-wrap gap-2.5 mt-4 relative z-10">
+                    <button onclick="openSection('buy')" class="gold-btn font-extrabold px-5 py-2.5 rounded-xl text-sm shadow">🏞️ ज़मीन खरीदें</button>
+                    <button onclick="openSection('sell')" class="bg-white/15 border border-white/30 font-bold px-5 py-2.5 rounded-xl text-sm">+ ज़मीन बेचें</button>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-5 relative z-10">
+                    <div class="bg-white/10 rounded-2xl p-3 text-center"><p id="heroVerified" class="text-xl font-extrabold">0</p><p class="text-[10px] text-emerald-100">सत्यापित प्लॉट</p></div>
+                    <div class="bg-white/10 rounded-2xl p-3 text-center"><p class="text-xl font-extrabold">38</p><p class="text-[10px] text-emerald-100">ज़िले</p></div>
+                    <div class="bg-white/10 rounded-2xl p-3 text-center"><p id="heroUsers" class="text-xl font-extrabold">0</p><p class="text-[10px] text-emerald-100">यूज़र्स</p></div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-4 relative z-10 text-[11px] font-semibold">
+                    <span class="bg-white/10 px-2.5 py-1 rounded-full">✔ दस्तावेज़ जाँच के बाद लाइव</span><span class="bg-white/10 px-2.5 py-1 rounded-full">📍 Google Map लोकेशन</span><span class="bg-white/10 px-2.5 py-1 rounded-full">🛣️ रास्ता व चौहद्दी की जानकारी</span><span class="bg-white/10 px-2.5 py-1 rounded-full">🆓 मुफ़्त लिस्टिंग</span>
+                </div>
+            </div>
+            <!-- Official Bihar Bhumi Direct Portals -->
+            <div class="no-print">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span class="w-2 h-5 bg-emerald-600 rounded-full"></span>
+                        <span data-i18n="officialTitle">बिहार भूमि ऑफिशियल पोर्टल (पंजी-II, खाता व दाखिल-खारिज)</span>
+                    </h2>
+                    <span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">सीधे सरकारी लिंक</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <a href="https://emutation.bihar.gov.in/biharBhumireport/ViewJamabandi" target="_blank" class="bg-white dark:bg-slate-900 border-2 border-emerald-600/30 hover:border-emerald-600 p-4 rounded-2xl shadow-sm card-hover flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 p-2 rounded-xl">
+                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                            </span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-emerald-700 dark:text-emerald-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">जमाबंदी पंजी-II देखें</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">रैयत, खाता या प्लॉट से पंजी-II देखें</p>
+                        </div>
+                    </a>
+
+                    <a href="https://land.bihar.gov.in/Ror2025/RoR.aspx" target="_blank" class="bg-white dark:bg-slate-900 border-2 border-blue-600/30 hover:border-blue-600 p-4 rounded-2xl shadow-sm card-hover flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 p-2 rounded-xl">
+                                <i data-lucide="file-text" class="w-5 h-5"></i>
+                            </span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-blue-700 dark:text-blue-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">अपना खाता / खतियान</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">RoR 2025 पोर्टल पर खतियान देखें</p>
+                        </div>
+                    </a>
+
+                    <a href="https://emutation.bihar.gov.in/biharBhumireport/MutationStatusNew" target="_blank" class="bg-white dark:bg-slate-900 border-2 border-amber-500/30 hover:border-amber-500 p-4 rounded-2xl shadow-sm card-hover flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 p-2 rounded-xl">
+                                <i data-lucide="search-check" class="w-5 h-5"></i>
+                            </span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">दाखिल-खारिज स्थिति</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mutation की स्थिति ऑनलाइन जांचें</p>
+                        </div>
+                    </a>
+
+                    <a href="https://www.bhulagan.bihar.gov.in/" target="_blank" class="bg-white dark:bg-slate-900 border-2 border-teal-600/30 hover:border-teal-600 p-4 rounded-2xl shadow-sm card-hover flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 p-2 rounded-xl">
+                                <i data-lucide="receipt" class="w-5 h-5"></i>
+                            </span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-teal-700 dark:text-teal-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">ऑनलाइन लगान रसीद</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">बकाया लगान व रसीद डाउनलोड करें</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Auto-Fill District -> Subdiv -> Block Helper -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 no-print">
+                <div class="pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">ज़मीन विवरण व रसीद/खतियान हेल्पर (सभी फ़ील्ड वैकल्पिक)</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">ज़िला चुनते ही अनुमंडल व प्रखंड अपने आप भर जाएंगे — सीधे प्लॉट नं. डालकर कॉपी करें या रसीद/खतियान बनाएं</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">1. ज़िला (Auto-Fill)</label>
+                        <select id="recDistrict" onchange="populateSubdivisions('rec')" class="w-full rounded-xl border-slate-300 dark:border-slate-700 border px-3 py-2 text-sm font-medium bg-slate-50 dark:bg-slate-800 dark:text-white outline-none"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">2. अनुमंडल (Optional)</label>
+                        <select id="recSubdiv" onchange="populateBlocks('rec')" class="w-full rounded-xl border-slate-300 dark:border-slate-700 border px-3 py-2 text-sm font-medium bg-slate-50 dark:bg-slate-800 dark:text-white outline-none"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">3. प्रखंड / अंचल (Optional)</label>
+                        <select id="recBlock" class="w-full rounded-xl border-slate-300 dark:border-slate-700 border px-3 py-2 text-sm font-medium bg-slate-50 dark:bg-slate-800 dark:text-white outline-none"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">4. मौजा (Optional)</label>
+                        <input type="text" id="recMauja" placeholder="मौजा का नाम" class="w-full rounded-xl border-slate-300 dark:border-slate-700 border px-3 py-2 text-sm dark:bg-slate-800 dark:text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">5. प्लॉट / खेसरा नं. (Optional)</label>
+                        <input type="text" id="recKhesra" placeholder="जैसे: 895" class="w-full rounded-xl border-emerald-400 dark:border-emerald-700 border-2 px-3 py-2 text-sm font-semibold dark:bg-slate-800 dark:text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">6. खाता संख्या (Optional)</label>
+                        <input type="text" id="recKhata" placeholder="जैसे: 142" class="w-full rounded-xl border-slate-300 dark:border-slate-700 border px-3 py-2 text-sm dark:bg-slate-800 dark:text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">7. रैयत का नाम (Optional)</label>
+                        <input type="text" id="recOwnerName" placeholder="मालिक का नाम" class="w-full rounded-xl border-slate-300 dark:border-slate-700 border px-3 py-2 text-sm dark:bg-slate-800 dark:text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">8. रकबा / पंजी-II (Optional)</label>
+                        <input type="text" id="recJamabandi" placeholder="जैसे: 2 कट्ठा" class="w-full rounded-xl border-slate-300 dark:border-slate-700 border px-3 py-2 text-sm dark:bg-slate-800 dark:text-white outline-none">
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center gap-2">
+                    <button onclick="generateRecordDocument('panji')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow flex items-center gap-1.5">
+                        <i data-lucide="receipt" class="w-4 h-4"></i> पंजी-II रसीद बनाएं
+                    </button>
+                    <button onclick="generateRecordDocument('khatiyan')" class="bg-blue-800 hover:bg-blue-900 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow flex items-center gap-1.5">
+                        <i data-lucide="book-open-check" class="w-4 h-4"></i> खतियान बनाएं
+                    </button>
+                    <button onclick="copyAndOpenOfficial('panji')" class="bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 text-slate-800 dark:text-slate-200 font-bold px-3.5 py-2.5 rounded-xl text-xs border border-slate-300 dark:border-slate-700 flex items-center gap-1.5">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> प्लॉट कॉपी कर पंजी-II खोलें
+                    </button>
+                    <button onclick="copyAndOpenOfficial('khata')" class="bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 text-slate-800 dark:text-slate-200 font-bold px-3.5 py-2.5 rounded-xl text-xs border border-slate-300 dark:border-slate-700 flex items-center gap-1.5">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> प्लॉट कॉपी कर अपना खाता खोलें
+                    </button>
+                </div>
+            </div>
+
+            <!-- Generated Preview Box -->
+            <div id="documentOutputBox" class="hidden bg-white dark:bg-slate-900 rounded-2xl shadow-lg border-2 border-emerald-700/30 p-5">
+                <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 dark:border-slate-700 pb-3 mb-4">
+                    <div>
+                        <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">बिहार जमीन सेतु — डिजिटल प्रतिलिपि</span>
+                        <h3 id="docTitle" class="text-base sm:text-lg font-extrabold">जमाबंदी पंजी-II विवरण</h3>
+                    </div>
+                    <div class="flex items-center gap-2 no-print">
+                        <button onclick="shareDocOnWhatsApp()" class="bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-lg flex items-center gap-1">
+                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i> WhatsApp
+                        </button>
+                        <button onclick="window.print()" class="bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold px-3 py-2 rounded-lg flex items-center gap-1">
+                            <i data-lucide="printer" class="w-3.5 h-3.5"></i> प्रिंट / PDF
+                        </button>
+                    </div>
+                </div>
+                <div id="docBody" class="space-y-3 text-sm"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: BUY LAND SECTION (ज़मीन खरीदें - अलग सेक्शन) -->
+        <section id="sec-buy" class="app-section hidden space-y-5 no-print">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span class="w-2.5 h-6 bg-emerald-600 rounded-full"></span>
+                        ज़मीन खरीदें (सत्यापित प्लॉट और ज़मीनें)
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">अपना ज़िला चुनें और सत्यापित ज़मीन मालिक या बिहार जमीन सेतु से सीधे संपर्क करें</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                    <input type="text" id="marketSearchInput" oninput="renderPublicProperties()" placeholder="प्लॉट, मौजा या प्रखंड खोजें..." class="flex-1 sm:w-48 rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 dark:text-white">
+                    <select id="marketFilterDistrict" onchange="renderPublicProperties()" class="rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-bold bg-slate-50 dark:bg-slate-800 dark:text-white">
+                        <option value="ALL">सभी 38 ज़िले</option>
+                    </select>
+<select id="marketFilterType" onchange="renderPublicProperties()" class="rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-bold bg-slate-50 dark:bg-slate-800 dark:text-white"><option value="ALL">सभी प्रकार</option><option>आवासीय प्लॉट</option><option>कृषि भूमि</option><option>व्यावसायिक प्लॉट</option><option>औद्योगिक भूमि</option><option>मकान / फ्लैट</option></select>
+<select id="marketSort" onchange="renderPublicProperties()" class="rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-bold bg-slate-50 dark:bg-slate-800 dark:text-white"><option value="new">नई पहले</option><option value="low">कीमत कम से ज़्यादा</option><option value="high">कीमत ज़्यादा से कम</option></select>
+                </div>
+            </div>
+
+            <div id="publicPropertiesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- SECTION 3: SELL LAND SECTION (ज़मीन बेचें - अलग सेक्शन) -->
+        <section id="sec-sell" class="app-section hidden max-w-2xl mx-auto space-y-5 no-print">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+                <div class="pb-4 border-b border-slate-100 dark:border-slate-800 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span class="w-2.5 h-6 bg-amber-500 rounded-full"></span>
+                        अपनी ज़मीन बेचने के लिए डालें (Sell Your Land)
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">अपनी ज़मीन का विवरण भरें — एडमिन सत्यापन के बाद यह "ज़मीन खरीदें" सेक्शन में लाइव दिखेगी</p>
+                </div>
+
+                <div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-300 rounded-xl p-3 text-[11px] mb-2">✅ सिर्फ़ <b>*</b> वाली जानकारी ज़रूरी है (नाम, मोबाइल, ज़िला, रकबा, कीमत)। बाकी सब वैकल्पिक — जितना भरेंगे, खरीदार का भरोसा उतना बढ़ेगा।</div>
+<div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl p-3 text-[11px] flex items-center justify-between gap-2 mb-3"><span>💡 पहले <b>प्रोफाइल</b> बना लें — नाम और मोबाइल अपने-आप भर जाएंगे और आप अपनी लिस्टिंग की स्थिति देख पाएंगे।</span><button type="button" onclick="openSection('profile')" class="shrink-0 bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg">प्रोफाइल</button></div>
+<form onsubmit="submitNewProperty(event)" class="space-y-3.5">
+<div class="pt-3 border-t border-slate-100 dark:border-slate-800"><h3 class="text-sm font-extrabold flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs flex items-center justify-center">1</span>बुनियादी जानकारी</h3><p class="text-[11px] text-slate-500 mt-0.5"></p></div>
+<div><label class="block text-xs font-bold mb-1">प्रॉपर्टी / प्लॉट का शीर्षक (खाली छोड़ सकते हैं)</label><input type="text" id="propTitle" placeholder="जैसे: सगुना मोड़ मेन रोड के पास आवासीय प्लॉट"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div>
+<div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold mb-1">प्रकार</label><select id="propType" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 dark:text-white"><option value="">-- चुनें --</option><option value="आवासीय प्लॉट">आवासीय प्लॉट</option><option value="कृषि भूमि">कृषि भूमि</option><option value="व्यावसायिक प्लॉट">व्यावसायिक प्लॉट</option><option value="औद्योगिक भूमि">औद्योगिक भूमि</option><option value="मकान / फ्लैट">मकान / फ्लैट</option></select></div><div><label class="block text-xs font-bold mb-1">प्लॉट की दिशा</label><select id="propFacing"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 dark:text-white"><option value="">-- चुनें --</option><option value="पूरब मुखी">पूरब मुखी</option><option value="पश्चिम मुखी">पश्चिम मुखी</option><option value="उत्तर मुखी">उत्तर मुखी</option><option value="दक्षिण मुखी">दक्षिण मुखी</option></select></div></div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div><label class="block text-xs font-bold mb-1">ज़िला *</label><select id="propDistrict" onchange="populateSubdivisions('prop')" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 dark:text-white"></select></div>
+<div><label class="block text-xs font-bold mb-1">अनुमंडल</label><select id="propSubdiv" onchange="populateBlocks('prop')" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 dark:text-white"></select></div>
+<div><label class="block text-xs font-bold mb-1">प्रखंड</label><select id="propBlock" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 dark:text-white"></select></div></div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="block text-xs font-bold mb-1">मौजा</label><input type="text" id="propMauja"  placeholder="मौजा का नाम"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div><div><label class="block text-xs font-bold mb-1">खाता नं.</label><input type="text" id="propKhata"  placeholder="खाता संख्या"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div><div><label class="block text-xs font-bold mb-1">प्लॉट / खेसरा नं.</label><input type="text" id="propKhesra" placeholder="प्लॉट संख्या"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div></div>
+<div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold mb-1">कुल रकबा *</label><input type="text" id="propArea" required placeholder="जैसे: 2 कट्ठा"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div><div><label class="block text-xs font-bold mb-1">मांगी गई कीमत (₹) *</label><input type="text" id="propPrice" required placeholder="जैसे: ₹45,00,000"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div></div>
+<label class="flex items-center gap-2 text-xs font-semibold"><input type="checkbox" id="propNegotiable"> कीमत में बातचीत हो सकती है</label>
+<div class="pt-3 border-t border-slate-100 dark:border-slate-800"><h3 class="text-sm font-extrabold flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs flex items-center justify-center">2</span>रास्ता और सड़क</h3><p class="text-[11px] text-slate-500 mt-0.5">खरीदार सबसे पहले यही देखता है — सही जानकारी भरें</p></div>
+<div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold mb-1">मेन रोड से दूरी</label><input type="text" id="propRoadDist"  placeholder="जैसे: 200 मीटर / सड़क से सटा"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div><div><label class="block text-xs font-bold mb-1">सड़क का प्रकार</label><select id="propRoadType"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 dark:text-white"><option value="">-- चुनें --</option><option value="पक्की सड़क (कंक्रीट/पीच)">पक्की सड़क (कंक्रीट/पीच)</option><option value="मोरम / खड़ंजा">मोरम / खड़ंजा</option><option value="कच्चा रास्ता">कच्चा रास्ता</option><option value="सड़क नहीं है">सड़क नहीं है</option></select></div></div>
+<div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold mb-1">रास्ते की चौड़ाई</label><input type="text" id="propRoadWidth"  placeholder="जैसे: 15 फीट"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div><div><label class="block text-xs font-bold mb-1">प्लॉट तक जाने का रास्ता</label><select id="propPath"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 dark:text-white"><option value="">-- चुनें --</option><option value="पक्का रास्ता है (सरकारी/अपना)">पक्का रास्ता है (सरकारी/अपना)</option><option value="कच्चा रास्ता है">कच्चा रास्ता है</option><option value="पड़ोसी की ज़मीन से (सहमति/दस्तावेज़ है)">पड़ोसी की ज़मीन से (सहमति/दस्तावेज़ है)</option><option value="रास्ता अभी नहीं है">रास्ता अभी नहीं है</option></select></div></div>
+<div><label class="block text-xs font-bold mb-1">पास का मुख्य स्थान और दूरी</label><input type="text" id="propLandmark"  placeholder="जैसे: सगुना मोड़ 1 किमी, स्कूल 500 मीटर"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div>
+<div><label class="block text-xs font-bold mb-1.5">सुविधाएँ</label><div class="flex flex-wrap gap-2"><label class="flex items-center gap-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5"><input type="checkbox" class="amen" value="बिजली कनेक्शन"> बिजली कनेक्शन</label><label class="flex items-center gap-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5"><input type="checkbox" class="amen" value="पानी / बोरिंग"> पानी / बोरिंग</label><label class="flex items-center gap-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5"><input type="checkbox" class="amen" value="नाली / ड्रेनेज"> नाली / ड्रेनेज</label><label class="flex items-center gap-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5"><input type="checkbox" class="amen" value="चारदीवारी"> चारदीवारी</label><label class="flex items-center gap-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5"><input type="checkbox" class="amen" value="बाढ़ का असर नहीं"> बाढ़ का असर नहीं</label><label class="flex items-center gap-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5"><input type="checkbox" class="amen" value="स्कूल/बाज़ार पास"> स्कूल/बाज़ार पास</label><label class="flex items-center gap-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5"><input type="checkbox" class="amen" value="कॉर्नर प्लॉट"> कॉर्नर प्लॉट</label></div></div>
+<div class="pt-3 border-t border-slate-100 dark:border-slate-800"><h3 class="text-sm font-extrabold flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs flex items-center justify-center">3</span>चौहद्दी (अगल-बगल क्या है)</h3><p class="text-[11px] text-slate-500 mt-0.5"></p></div>
+<div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold mb-1">उत्तर में</label><input type="text" id="propN"  placeholder="जैसे: रोड"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div><div><label class="block text-xs font-bold mb-1">दक्षिण में</label><input type="text" id="propS"  placeholder="जैसे: खेत"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div><div><label class="block text-xs font-bold mb-1">पूरब में</label><input type="text" id="propE"  placeholder="जैसे: रमेश सिंह की ज़मीन"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div><div><label class="block text-xs font-bold mb-1">पश्चिम में</label><input type="text" id="propW"  placeholder="जैसे: नाला"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div></div>
+<div><label class="block text-xs font-bold mb-1">और कुछ बताना हो</label><textarea id="propNotes" rows="2" placeholder="जैसे: मिट्टी भराई हो चुकी है, चारों तरफ मकान हैं, केस-मुकदमा नहीं है" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></textarea></div>
+<div class="pt-3 border-t border-slate-100 dark:border-slate-800"><h3 class="text-sm font-extrabold flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs flex items-center justify-center">4</span>लोकेशन और नक्शा</h3><p class="text-[11px] text-slate-500 mt-0.5">Google Maps लिंक या GPS डालें ताकि खरीदार सीधे पहुँच सके</p></div>
+<div><label class="block text-xs font-bold mb-1">Google Maps लिंक</label><input type="url" id="propMapLink"  placeholder="https://maps.app.goo.gl/..."  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div>
+<div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold mb-1">Latitude</label><input type="text" id="propLat"  placeholder="25.5941"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div><div><label class="block text-xs font-bold mb-1">Longitude</label><input type="text" id="propLng"  placeholder="85.1376"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div></div>
+<button type="button" onclick="useMyLocation()" class="w-full border-2 border-dashed border-emerald-600 text-emerald-700 dark:text-emerald-300 font-bold py-2.5 rounded-xl text-xs">📍 मैं अभी प्लॉट पर हूँ — मेरी लोकेशन भरें</button>
+<div><label class="block text-xs font-bold mb-1">प्लॉट का नक्शा (नक्शा / खेसरा नक्शा)</label><input type="file" id="propNaksha" accept="image/*,application/pdf"   class="block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:text-white file:px-3 file:py-2 file:font-bold dark:text-slate-200 rounded-xl border border-slate-300 dark:border-slate-700 p-1.5 bg-slate-50 dark:bg-slate-800"><p class="text-[10px] text-slate-400 mt-0.5">फोटो या PDF</p></div>
+<div class="pt-3 border-t border-slate-100 dark:border-slate-800"><h3 class="text-sm font-extrabold flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs flex items-center justify-center">5</span>प्लॉट की फोटो</h3><p class="text-[11px] text-slate-500 mt-0.5">वैकल्पिक, पर फोटो हो तो खरीदार ज़्यादा भरोसा करते हैं • अधिकतम 3</p></div>
+<div><label class="block text-xs font-bold mb-1">प्लॉट की फोटो</label><input type="file" id="propPhotos" accept="image/*" multiple  class="block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:text-white file:px-3 file:py-2 file:font-bold dark:text-slate-200 rounded-xl border border-slate-300 dark:border-slate-700 p-1.5 bg-slate-50 dark:bg-slate-800"><p class="text-[10px] text-slate-400 mt-0.5">साफ़ और दिन की रोशनी वाली फोटो</p></div>
+<div class="pt-3 border-t border-slate-100 dark:border-slate-800"><h3 class="text-sm font-extrabold flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs flex items-center justify-center">6</span>दस्तावेज़ (सत्यापन के लिए)</h3><p class="text-[11px] text-slate-500 mt-0.5">सब वैकल्पिक — जितने हों उतने डालें। दस्तावेज़ सिर्फ़ हमारी टीम जाँचेगी, खरीदार को नहीं दिखेंगे</p></div>
+<div class="grid grid-cols-1 gap-3"><div><label class="block text-xs font-bold mb-1">जमाबंदी / पंजी-II की नकल</label><input type="file" id="doc_jamabandi" accept="image/*,application/pdf"  class="block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:text-white file:px-3 file:py-2 file:font-bold dark:text-slate-200 rounded-xl border border-slate-300 dark:border-slate-700 p-1.5 bg-slate-50 dark:bg-slate-800"><p class="text-[10px] text-slate-400 mt-0.5">फोटो या PDF</p></div><div><label class="block text-xs font-bold mb-1">ताज़ा लगान रसीद</label><input type="file" id="doc_rasid" accept="image/*,application/pdf"  class="block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:text-white file:px-3 file:py-2 file:font-bold dark:text-slate-200 rounded-xl border border-slate-300 dark:border-slate-700 p-1.5 bg-slate-50 dark:bg-slate-800"><p class="text-[10px] text-slate-400 mt-0.5">फोटो या PDF</p></div><div><label class="block text-xs font-bold mb-1">विक्रेता का ID प्रमाण (आधार / वोटर)</label><input type="file" id="doc_idproof" accept="image/*,application/pdf"  class="block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:text-white file:px-3 file:py-2 file:font-bold dark:text-slate-200 rounded-xl border border-slate-300 dark:border-slate-700 p-1.5 bg-slate-50 dark:bg-slate-800"><p class="text-[10px] text-slate-400 mt-0.5">फोटो या PDF</p></div><div><label class="block text-xs font-bold mb-1">दाखिल-खारिज आदेश (अगर है)</label><input type="file" id="doc_dakhil" accept="image/*,application/pdf"   class="block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:text-white file:px-3 file:py-2 file:font-bold dark:text-slate-200 rounded-xl border border-slate-300 dark:border-slate-700 p-1.5 bg-slate-50 dark:bg-slate-800"><p class="text-[10px] text-slate-400 mt-0.5">फोटो या PDF</p></div><div><label class="block text-xs font-bold mb-1">पुराना केवाला / रजिस्ट्री (अगर है)</label><input type="file" id="doc_deed" accept="image/*,application/pdf"   class="block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:text-white file:px-3 file:py-2 file:font-bold dark:text-slate-200 rounded-xl border border-slate-300 dark:border-slate-700 p-1.5 bg-slate-50 dark:bg-slate-800"><p class="text-[10px] text-slate-400 mt-0.5">फोटो या PDF</p></div></div>
+<div class="pt-3 border-t border-slate-100 dark:border-slate-800"><h3 class="text-sm font-extrabold flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs flex items-center justify-center">7</span>विक्रेता की जानकारी</h3><p class="text-[11px] text-slate-500 mt-0.5"></p></div>
+<div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold mb-1">विक्रेता का नाम *</label><input type="text" id="propSeller" required placeholder="आपका पूरा नाम"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div><div><label class="block text-xs font-bold mb-1">मोबाइल / WhatsApp *</label><input type="tel" id="propPhone" required placeholder="10 अंकों का नंबर"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div></div>
+<label class="flex items-start gap-2 text-[11px]"><input type="checkbox" id="propDeclare" class="mt-0.5"> मैं घोषणा करता/करती हूँ कि ज़मीन मेरे नाम है / बेचने का अधिकार मेरे पास है और दी गई जानकारी सही है।</label>
+<button type="submit" id="sellSubmitBtn" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-sm shadow-md transition">ज़मीन जमा करें</button>
+</form>
+
+
+                <!-- Public Account Registration -->
+                <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
+                    <h3 class="text-sm font-extrabold mb-2">नया पब्लिक खाता खोलें (निःशुल्क रजिस्ट्रेशन)</h3>
+                    <form onsubmit="registerPublicUser(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input type="text" id="regName" required placeholder="आपका नाम *" class="rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs dark:bg-slate-800 dark:text-white">
+                        <input type="tel" id="regPhone" required placeholder="मोबाइल नंबर *" class="rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs dark:bg-slate-800 dark:text-white">
+                        <div class="flex gap-2">
+                            <select id="regDistrict" class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 px-2 py-2 text-xs bg-slate-50 dark:bg-slate-800 dark:text-white"></select>
+                            <button type="submit" class="bg-slate-900 dark:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs">जुड़ें</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: CALCULATE SECTION (कैलकुलेट - रकबा एवं स्टाम्प शुल्क) -->
+        <section id="sec-calc" class="app-section hidden space-y-6 no-print">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Kattha Dismil Calculator -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="ruler" class="w-5 h-5 text-emerald-700 dark:text-emerald-400"></i>
+                        बिहार रकबा कैलकुलेटर (कट्ठा • डिसमिल • धूर • वर्ग फुट)
+                    </h3>
+                    <select id="laggiSize" onchange="calculateLandArea()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs sm:text-sm font-semibold bg-slate-50 dark:bg-slate-800 dark:text-white">
+                        <option value="1361.25">5.5 हाथ की लग्गी (पटना, भोजपुर, नालंदा, गया - 1361.25 Sq.Ft)</option>
+                        <option value="1760">6.25 हाथ की लग्गी (मुजफ्फरपुर, वैशाली, समस्तीपुर - 1760 Sq.Ft)</option>
+                        <option value="1901.25">6.5 हाथ की लग्गी (दरभंगा, मधुबनी, सहरसा - 1901.25 Sq.Ft)</option>
+                        <option value="720">4 हाथ की लग्गी (पूर्णिया, कटिहार क्षेत्र - 720 Sq.Ft)</option>
+                    </select>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">कट्ठा (Kattha) दर्ज करें</label>
+                            <input type="number" id="inputKattha" value="1" step="0.01" oninput="calculateLandArea()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-base font-extrabold dark:bg-slate-800 dark:text-white">
+                        </div>
+                        <div class="bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 rounded-xl p-3 flex flex-col justify-center">
+                            <span class="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">कुल वर्ग फुट (Sq. Ft.)</span>
+                            <span id="outSqft" class="text-xl font-extrabold text-emerald-950 dark:text-white">1361.25</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <span class="text-xs text-slate-400 block">डिसमिल</span>
+                            <strong id="outDecimal" class="text-base">3.125</strong>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <span class="text-xs text-slate-400 block">धूर</span>
+                            <strong id="outDhur" class="text-base">20.00</strong>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <span class="text-xs text-slate-400 block">एकड़</span>
+                            <strong id="outAcre" class="text-base">0.0312</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stamp Duty Estimator -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="indian-rupee" class="w-5 h-5 text-blue-700 dark:text-blue-400"></i>
+                        बिहार रजिस्ट्री स्टाम्प शुल्क कैलकुलेटर
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">ज़मीन की कुल कीमत (₹ में)</label>
+                            <input type="number" id="regPropertyValue" value="1000000" oninput="calculateRegistryFee()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-base font-extrabold dark:bg-slate-800 dark:text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">खरीदार वर्ग चुनें</label>
+                            <select id="regBuyerType" onchange="calculateRegistryFee()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs sm:text-sm font-bold bg-slate-50 dark:bg-slate-800 dark:text-white">
+                                <option value="female">महिला खरीदार (5.7% स्टाम्प + 1.9% शुल्क = 7.6%)</option>
+                                <option value="male">पुरुष खरीदार (6.3% स्टाम्प + 2.1% शुल्क = 8.4%)</option>
+                                <option value="joint">संयुक्त खरीदार (6.0% स्टाम्प + 2.0% शुल्क = 8.0%)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 text-center pt-1">
+                        <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <span class="text-xs text-slate-400 block">स्टाम्प ड्यूटी</span>
+                            <strong id="outStampDuty" class="text-sm sm:text-base">₹57,000</strong>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <span class="text-xs text-slate-400 block">निबंधन शुल्क</span>
+                            <strong id="outRegFee" class="text-sm sm:text-base">₹19,000</strong>
+                        </div>
+                        <div class="bg-emerald-600 text-white p-3 rounded-xl shadow">
+                            <span class="text-xs text-emerald-100 block">कुल खर्च</span>
+                            <strong id="outTotalRegCost" class="text-sm sm:text-base">₹76,000</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ADMIN / OWNER SECTION (एडमिन लॉगिन व नियंत्रण - नीचे टैप करने पर खुलेगा) -->
+        <section id="sec-admin" class="app-section hidden space-y-6 no-print">
+            <!-- Admin Login Box (Shown when not logged in) -->
+            <div id="adminLoginCard" class="max-w-md mx-auto bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 p-6 sm:p-8 text-center">
+                <div class="w-12 h-12 bg-amber-100 dark:bg-amber-950 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">एडमिन / मालिक लॉगिन (Owner Login)</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-5">बिहार जमीन सेतु का कंट्रोल पैनल खोलने के लिए गुप्त पासवर्ड दर्ज करें</p>
+                <input type="password" id="ownerPinInput" maxlength="10" placeholder="••••" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-3 text-center text-xl font-extrabold tracking-widest mb-4 focus:ring-2 focus:ring-emerald-600 outline-none dark:bg-slate-800 dark:text-white">
+                <button onclick="verifyOwnerPin()" class="w-full bg-slate-900 dark:bg-emerald-700 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-sm shadow transition">
+                    डैशबोर्ड अनलॉक करें
+                </button>
+            </div>
+
+            <!-- Admin Dashboard Content (Shown after entering 7540) -->
+            <div id="adminDashboardContent" class="hidden space-y-6">
+                <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-lg flex flex-wrap items-center justify-between gap-4 border border-slate-800">
+                    <div>
+                        <span class="text-xs font-bold bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">OWNER ADMIN</span>
+                        <h2 class="text-lg sm:text-xl font-extrabold mt-1.5">बिहार जमीन सेतु — मालिक नियंत्रण कक्ष</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="exportOwnerCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                            <i data-lucide="download" class="w-4 h-4"></i> Excel/CSV रिपोर्ट
+                        </button>
+                        <button onclick="logoutAdmin()" class="bg-rose-600/80 hover:bg-rose-600 text-white px-3.5 py-2 rounded-xl text-xs font-bold">
+                            लॉगआउट
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Analytics Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <p class="text-xs font-bold text-slate-500">रजिस्टर्ड यूज़र्स</p>
+                        <p id="statTotalUsers" class="text-2xl font-extrabold mt-1">0</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <p class="text-xs font-bold text-slate-500">सत्यापित (Live) प्लॉट</p>
+                        <p id="statVerifiedProps" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <p class="text-xs font-bold text-slate-500">पेंडिंग अप्रूवल</p>
+                        <p id="statPendingProps" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <p class="text-xs font-bold text-slate-500">खरीदार पूछताछ (Leads)</p>
+                        <p id="statTotalLeads" class="text-2xl font-extrabold text-blue-600 mt-1">0</p>
+                    </div>
+                </div>
+
+                <!-- Google Sheets Live Connection -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <h3 class="text-sm font-extrabold flex items-center gap-2 mb-2">
+                        <i data-lucide="database" class="w-4 h-4 text-emerald-600"></i>
+                        Google Sheets लाइव डेटाबेस कनेक्शन (Web App URL)
+                    </h3>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="url" id="googleSheetUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs dark:bg-slate-800 dark:text-white">
+                        <button onclick="saveGoogleSheetUrl()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2 rounded-xl text-xs shadow">
+                            URL सुरक्षित करें
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Backup -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+                    <h3 class="text-sm font-extrabold flex items-center gap-2">💾 बैकअप और रिस्टोर</h3>
+                    <p id="backupInfo" class="text-[11px] text-amber-600 font-semibold"></p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="downloadBackup()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-xs">⬇ बैकअप डाउनलोड (JSON)</button>
+                        <label class="bg-slate-900 dark:bg-slate-700 text-white font-bold py-2.5 rounded-xl text-xs text-center cursor-pointer">⬆ बैकअप से रिस्टोर<input type="file" accept=".json,application/json" class="hidden" onchange="restoreBackup(this)"></label>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+                        <p class="text-xs font-bold mb-1.5">☁️ क्लाउड बैकअप (Firebase Realtime Database)</p>
+                        <input type="url" id="fbUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs dark:bg-slate-800 dark:text-white mb-2">
+                        <label class="flex items-center gap-2 text-xs mb-2"><input type="checkbox" id="fbAuto"> हर बदलाव पर अपने-आप क्लाउड पर सेव करें</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="saveFbSettings()" class="bg-slate-100 dark:bg-slate-800 font-bold py-2 rounded-xl text-xs">सेव</button>
+                            <button onclick="cloudPush()" class="bg-blue-600 text-white font-bold py-2 rounded-xl text-xs">☁ अभी सेव</button>
+                            <button onclick="cloudPull()" class="bg-amber-500 text-slate-950 font-bold py-2 rounded-xl text-xs">☁ वापस लाएँ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Approval Table -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm overflow-x-auto">
+                    <h3 class="text-sm font-extrabold mb-3">प्रॉपर्टी लिस्टिंग प्रबंधन (Verify / Delete)</h3>
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+                                <th class="p-2.5">शीर्षक एवं स्थान</th>
+                                <th class="p-2.5">खाता / प्लॉट</th>
+                                <th class="p-2.5">रकबा व कीमत</th>
+                                <th class="p-2.5">विक्रेता</th>
+                                <th class="p-2.5">स्थिति</th>
+                                <th class="p-2.5">कार्रवाई</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ownerPropertyTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                    </table>
+                </div>
+
+                <!-- Users & Leads -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+                        <h3 class="text-sm font-extrabold mb-3">पब्लिक यूज़र्स</h3>
+                        <div id="ownerUsersList" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+                        <h3 class="text-sm font-extrabold mb-3">खरीदार पूछताछ (Buyer Leads)</h3>
+                        <div id="ownerLeadsList" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: PROFILE -->
+        <section id="sec-profile" class="app-section hidden max-w-2xl mx-auto space-y-5 no-print">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+                <div class="flex items-center gap-4 mb-4">
+                    <div id="pfAvatar" class="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 flex items-center justify-center text-2xl font-extrabold overflow-hidden">👤</div>
+                    <div><h2 id="pfHeadName" class="text-lg font-extrabold">मेरा प्रोफाइल</h2><p id="pfHeadSub" class="text-xs text-slate-500">प्रोफाइल बनाकर सेव करें</p></div>
+                </div>
+                <form onsubmit="saveProfile(event)" class="space-y-3">
+                    <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold mb-1">पूरा नाम *</label><input type="text" id="pfName" required placeholder="आपका नाम"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div><div><label class="block text-xs font-bold mb-1">मोबाइल / WhatsApp *</label><input type="tel" id="pfPhone" required placeholder="10 अंकों का नंबर"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div></div>
+                    <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold mb-1">ईमेल</label><input type="email" id="pfEmail"  placeholder="name@email.com"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div><div><label class="block text-xs font-bold mb-1">ज़िला</label><select id="pfDistrict" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 dark:text-white"></select></div></div>
+                    <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold mb-1">आप कौन हैं?</label><select id="pfRole"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 dark:text-white"><option value="">-- चुनें --</option><option value="खरीदार">खरीदार</option><option value="विक्रेता / ज़मीन मालिक">विक्रेता / ज़मीन मालिक</option><option value="प्रॉपर्टी डीलर">प्रॉपर्टी डीलर</option><option value="दोनों">दोनों</option></select></div><div><label class="block text-xs font-bold mb-1">प्रोफाइल फोटो</label><input type="file" id="pfPhoto" accept="image/*,application/pdf"   class="block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:text-white file:px-3 file:py-2 file:font-bold dark:text-slate-200 rounded-xl border border-slate-300 dark:border-slate-700 p-1.5 bg-slate-50 dark:bg-slate-800"><p class="text-[10px] text-slate-400 mt-0.5"></p></div></div>
+                    <div><label class="block text-xs font-bold mb-1">पता / गाँव</label><input type="text" id="pfAddress"  placeholder="गाँव, पोस्ट, थाना"  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white"></div>
+                    <div><label class="block text-xs font-bold mb-1">अपने बारे में</label><textarea id="pfAbout" rows="2" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm dark:bg-slate-800 dark:text-white" placeholder="जैसे: पटना में 2 कट्ठा तक का प्लॉट खरीदना है"></textarea></div>
+                    <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-sm shadow-md">प्रोफाइल सेव करें</button>
+                </form>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
+                <div class="flex items-center justify-between mb-3"><h3 class="text-sm font-extrabold">मेरी लिस्टिंग और सत्यापन स्थिति</h3><button onclick="openSection('sell')" class="text-xs bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg">+ नई ज़मीन</button></div>
+                <div id="pfListings" class="space-y-2 text-xs"></div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
+                <h3 class="text-sm font-extrabold mb-3">♥ मेरी सेव की हुई ज़मीनें</h3>
+                <div id="pfSaved" class="space-y-2 text-xs"></div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
+                <h3 class="text-sm font-extrabold mb-1">मेरा डेटा बैकअप</h3>
+                <p class="text-[11px] text-slate-500 mb-3">आपका प्रोफाइल, आपकी लिस्टिंग और सेव की हुई ज़मीनें एक फाइल में।</p>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="downloadBackup('mine')" class="bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs">⬇ बैकअप डाउनलोड</button>
+                    <label class="bg-slate-900 dark:bg-slate-700 text-white font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">⬆ रिस्टोर<input type="file" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></label>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer class="max-w-5xl mx-auto px-4 pb-6 text-center text-[11px] text-slate-400 no-print">
+        <p class="font-bold text-slate-500">बिहार जमीन सेतु • By Ashish Samrat</p>
+        <p>सहायता: 7903492789 • लिस्टिंग की जानकारी विक्रेता द्वारा दी गई है; खरीदने से पहले मौके पर और सरकारी पोर्टल पर जाँच अवश्य करें।</p>
+    </footer>
+
+    <!-- FIXED BOTTOM SLIDE NAVIGATION DOCK (पंजी देखें • ज़मीन खरीदें • ज़मीन बेचें • कैलकुलेट • एडमिन लॉगिन) -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-6px_20px_rgba(0,0,0,0.08)] z-50 no-print">
+        <div class="max-w-5xl mx-auto px-2 py-2 flex items-center justify-between sm:justify-around gap-1.5 no-scrollbar">
+            
+            <button onclick="openSection('panji')" id="nav-panji" class="nav-pill active flex-1 min-w-0 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-1 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-emerald-700 text-white shadow transition">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span data-i18n="navPanji">पंजी देखें</span>
+            </button>
+
+            <button onclick="openSection('buy')" id="nav-buy" class="nav-pill flex-1 min-w-0 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-1 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <span data-i18n="navBuy">ज़मीन खरीदें</span>
+            </button>
+
+            <button onclick="openSection('sell')" id="nav-sell" class="nav-pill flex-1 min-w-0 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-1 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span data-i18n="navSell">ज़मीन बेचें</span>
+            </button>
+
+            <button onclick="openSection('calc')" id="nav-calc" class="nav-pill flex-1 min-w-0 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-1 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <i data-lucide="calculator" class="w-4 h-4"></i>
+                <span data-i18n="navCalc">कैलकुलेट</span>
+            </button>
+
+            <button onclick="openSection('profile')" id="nav-profile" class="nav-pill flex-1 min-w-0 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-1 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <i data-lucide="user-round" class="w-4 h-4"></i>
+                <span data-i18n="navProfile">प्रोफाइल</span>
+            </button>
+
+            <button onclick="openSection('admin')" id="nav-admin" class="nav-pill flex-1 min-w-0 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-1 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-slate-800 transition">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span data-i18n="navAdmin">एडमिन लॉगिन</span>
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- DETAIL MODAL -->
+    <div id="detailModal" class="hidden fixed inset-0 z-[60] bg-black/60 flex items-end sm:items-center justify-center sm:p-4 no-print" onclick="if(event.target===this)closeDetail()">
+        <div class="bg-white dark:bg-slate-900 w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-5 relative">
+            <button onclick="closeDetail()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold text-sm">✕</button>
+            <div id="detailBody"></div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toastBox" class="hidden fixed top-16 right-4 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold z-50 flex items-center gap-2 border border-white/10">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMsg">सफलतापूर्वक सहेजा गया!</span>
+    </div>
+
+    <script>
+        const OWNER_PASSWORD = "7540";
+        const OWNER_WHATSAPP = "917903492789";
+        let isAdminAuthenticated = false;
+
+        const translations = {
+            hi: {
+                appTitle: "बिहार जमीन सेतु",
+                appSubtitle: "पंजी-II • अपना खाता • दाखिल-खारिज • ज़मीन खरीद-बिक्री",
+                officialTitle: "बिहार भूमि ऑफिशियल पोर्टल (पंजी-II, खाता व दाखिल-खारिज)",
+                navPanji: "पंजी देखें",
+                navBuy: "ज़मीन खरीदें",
+                navSell: "ज़मीन बेचें",
+                navCalc: "कैलकुलेट",
+                navAdmin: "एडमिन लॉगिन",
+                navProfile: "प्रोफाइल"
+            },
+            en: {
+                appTitle: "Bihar Zameen Setu",
+                appSubtitle: "Panji-II • Apna Khata • Mutation Status • Buy & Sell Land",
+                officialTitle: "Official Bihar Bhumi Portals (Panji-II, Khata & Mutation)",
+                navPanji: "View Panji",
+                navBuy: "Buy Land",
+                navSell: "Sell Land",
+                navCalc: "Calculate",
+                navAdmin: "Admin Login",
+                navProfile: "Profile"
+            },
+            bho: {
+                appTitle: "बिहार जमीन सेतु",
+                appSubtitle: "पंजी-II • अपना खाता • दाखिल-खारिज • जमीन खरीदी-बिक्री",
+                officialTitle: "बिहार भूमि सरकारी पोर्टल (पंजी-II, खाता आ दाखिल-खारिज)",
+                navPanji: "पंजी देखीं",
+                navBuy: "जमीन खरीदीं",
+                navSell: "जमीन बेचीं",
+                navCalc: "कैलकुलेट",
+                navAdmin: "एडमिन लॉगिन",
+                navProfile: "प्रोफाइल"
+            },
+            mai: {
+                appTitle: "बिहार जमीन सेतु",
+                appSubtitle: "पंजी-II • अपन खाता • दाखिल-खारिज • जमीन कीन-बेच",
+                officialTitle: "बिहार भूमि सरकारी पोर्टल (पंजी-II, खाता आ दाखिल-खारिज)",
+                navPanji: "पंजी देखू",
+                navBuy: "जमीन कीनू",
+                navSell: "जमीन बेचू",
+                navCalc: "कैलकुलेट",
+                navAdmin: "एडमिन लॉगिन",
+                navProfile: "प्रोफाइल"
+            },
+            ur: {
+                appTitle: "بہار زمین سیتو",
+                appSubtitle: "پنجی-II • اپنا کھاتہ • داخل خارج • زمین خرید و فروخت",
+                officialTitle: "بہار بھومی سرکاری پورٹل (پنجی-II، کھاتہ اور داخل خارج)",
+                navPanji: "پنجی دیکھیں",
+                navBuy: "زمین خریدیں",
+                navSell: "زمین بیچیں",
+                navCalc: "کیلکولیٹ",
+                navAdmin: "ایڈمن لاگ ان",
+                navProfile: "پروفائل"
+            }
+        };
+
+        function changeLanguage(lang) {
+            const dict = translations[lang] || translations.hi;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            localStorage.setItem('biharBhumiLang', lang);
+            showToast("भाषा बदली गई");
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('biharBhumiTheme', isDark ? 'dark' : 'light');
+            updateThemeButtonUI(isDark);
+        }
+
+        function updateThemeButtonUI(isDark) {
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            if (isDark) {
+                icon.setAttribute('data-lucide', 'sun');
+                label.textContent = "डे मोड";
+            } else {
+                icon.setAttribute('data-lucide', 'moon');
+                label.textContent = "डार्क मोड";
+            }
+            lucide.createIcons();
+        }
+
+        // BOTTOM SLIDE SECTION SWITCHER
+        function openSection(secName) {
+            document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById('sec-' + secName).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                btn.classList.remove('bg-emerald-700', 'bg-amber-500', 'text-white', 'text-slate-950', 'shadow');
+                if (btn.id === 'nav-admin') {
+                    btn.classList.add('text-amber-700', 'dark:text-amber-400');
+                } else {
+                    btn.classList.add('text-slate-600', 'dark:text-slate-300');
+                }
+            });
+
+            const activeBtn = document.getElementById('nav-' + secName);
+            activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300', 'text-amber-700', 'dark:text-amber-400');
+            if (secName === 'admin') {
+                activeBtn.classList.add('bg-amber-500', 'text-slate-950', 'shadow');
+                if (!isAdminAuthenticated) {
+                    setTimeout(() => document.getElementById('ownerPinInput').focus(), 100);
+                } else {
+                    renderOwnerDashboard();
+                }
+            } else {
+                activeBtn.classList.add('bg-emerald-700', 'text-white', 'shadow');
+            }
+
+            if (secName === 'buy') renderPublicProperties();
+            if (secName === 'profile') renderProfile();
+            if (secName === 'panji') updateHero();
+            if (secName === 'sell') prefillSeller();
+            if (secName === 'calc') { calculateLandArea(); calculateRegistryFee(); }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const biharData = {
+            "पटना (Patna)": {
+                "पटना सदर": ["पटना सदर", "फुलवारी शरीफ", "सम्पतचक", "धनरुआ", "मसौढ़ी", "पुनपुन"],
+                "दानापुर": ["दानापुर (सगुना/खगौल)", "मनेर", "बिहटा", "नौबतपुर", "बिक्रम", "दुल्हिन बाजार"],
+                "बाढ़": ["बाढ़", "बख्तियारपुर", "मोकामा", "पंडारक", "अथमलगोला", "बेलछी", "घोसवरी"],
+                "पटना सिटी": ["पटना सिटी", "फतुहा", "खुसरूपुर", "दनियावां"],
+                "पालीगंज": ["पालीगंज", "दुल्हिन बाजार", "बिक्रम"]
+            },
+            "नालंदा (Nalanda)": {
+                "राजगीर": ["राजगीर", "सिलाव", "बेन", "गिरियक", "कतरीसराय"],
+                "बिहारशरीफ": ["बिहारशरीफ", "रहुई", "नूरसराय", "हरनौत", "चंडी", "अस्थावां", "सरमेरा", "बिंद"],
+                "हिलसा": ["हिलसा", "इस्लामपुर", "एकंगरसराय", "परबलपुर", "थरथरी", "करायपरसुराय", "नगरनौसा"]
+            },
+            "भोजपुर (Bhojpur)": {
+                "आरा सदर": ["आरा सदर", "संदेश", "कोईलवर", "बड़हरा", "उदवंतनगर", "अगिआंव", "गड़हनी"],
+                "जगदीशपुर": ["जगदीशपुर", "बिहिया", "शाहपुर"],
+                "पीरो": ["पीरो", "चरपोखरी", "तरारी", "सहार"]
+            },
+            "गया (Gaya)": {
+                "गया सदर": ["गया टाउन", "बोधगया", "मानपुर", "वजीरगंज", "खिजरसराय", "अतरी", "बेलागंज", "परैया", "कोंच", "टिकारी", "गुरारू"],
+                "शेरघाटी": ["शेरघाटी", "डोभी", "बाराचट्टी", "मोहनपुर", "गुरुआ", "आमस", "बांकेबाजार", "इमामगंज", "डुमरिया"],
+                "नीमचक बथानी": ["नीमचक बथानी", "मोहड़ा"]
+            },
+            "मुजफ्फरपुर (Muzaffarpur)": {
+                "मुजफ्फरपुर पूर्वी": ["मुशहरी", "बोचहां", "मीनापुर", "गायघाट", "कटरा", "औराई", "सकरा", "मुरौल", "बंदरा"],
+                "मुजफ्फरपुर पश्चिमी": ["कांटी", "मड़वन", "मोतीपुर", "साहेबगंज", "पारू", "सरैया", "कुढ़नी"]
+            },
+            "दरभंगा (Darbhanga)": {
+                "दरभंगा सदर": ["दरभंगा सदर", "बहादुरपुर", "हायाघाट", "हनुमाननगर", "केवटी", "सिंहवाड़ा", "जाले", "मनीगाछी", "तारडीह"],
+                "बेनीपुर": ["बेनीपुर", "अलीनगर", "बहेड़ी"],
+                "बिरौल": ["बिरौल", "घनश्यामपुर", "किरतपुर", "गौड़ाबौराम", "कुशेश्वरस्थान", "कुशेश्वरस्थान पूर्वी"]
+            },
+            "सारण (Saran)": {
+                "छपरा सदर": ["छपरा सदर", "रिविलगंज", "जलालपुर", "मांझी", "एकमा", "बनियापुर", "लहलादपुर", "नगरा", "गड़खा"],
+                "मढ़ौरा": ["मढ़ौरा", "अमनौर", "मशरक", "पानापुर", "तरैया", "इसुआपुर"],
+                "सोनपुर": ["सोनपुर", "दिघवारा", "दरियापुर", "परसा", "मकेर"]
+            },
+            "वैशाली (Vaishali)": {
+                "हाजीपुर": ["हाजीपुर", "लालगंज", "भगवानपुर", "वैशाली", "बिदुपुर", "राघोपुर", "पटेढ़ी बेलसर"],
+                "महनार": ["महनार", "सहदेई बुजुर्ग", "देसरी"],
+                "महुआ": ["महुआ", "जंदाहा", "गोरौल", "चेहराकलां", "राजापाकर", "पतेपुर"]
+            },
+            "बक्सर (Buxar)": {
+                "बक्सर सदर": ["बक्सर", "इटाढ़ी", "चौसा", "राजपुर"],
+                "डुमरांव": ["डुमरांव", "ब्रह्मपुर", "सिमरी", "चक्की", "नावानगर", "केसठ", "चौगाईं"]
+            },
+            "रोहतास (Rohtas)": {
+                "सासाराम": ["सासाराम", "शिवसागर", "चेनारी", "नौहट्टा", "रोहतास", "तिलौथू", "करगहर", "कोचस"],
+                "डेहरी": ["डेहरी", "अकोढ़ीगोला", "नासरीगंज"],
+                "बिक्रमगंज": ["बिक्रमगंज", "काराकाट", "संझौली", "दिनारा", "दावथ", "सूर्यपुरा"]
+            },
+            "भागलपुर (Bhagalpur)": {
+                "भागलपुर सदर": ["जगदीशपुर", "नाथनगर", "सबौर", "गोराडीह", "शाहकुंड", "सुल्तानगंज"],
+                "कहलगांव": ["कहलगांव", "पीरपैंती", "सन्हौला"],
+                "नवगछिया": ["नवगछिया", "बिहपुर", "गोपालपुर", "खरीक", "नारायणपुर", "रंगरा चौक", "इस्माइलपुर"]
+            },
+            "पूर्णिया (Purnia)": {
+                "पूर्णिया सदर": ["पूर्णिया पूर्व", "कसबा", "जलालगढ़", "के. नगर", "श्रीनगर"],
+                "बनमनखी": ["बनमनखी"],
+                "धमदाहा": ["धमदाहा", "भवानीपुर", "रुपौली", "बरहरा कोठी"],
+                "बायसी": ["बायसी", "अमौर", "बैसा", "डगरुआ"]
+            },
+            "बेगूसराय (Begusarai)": {
+                "बेगूसराय सदर": ["बेगूसराय", "बरौनी", "मटिहानी", "वीरपुर", "शाम्हो"],
+                "तेघड़ा": ["तेघड़ा", "बछवाड़ा", "भगवानपुर", "मंसूरचक"],
+                "बलिया": ["बलिया", "साहेबपुर कमाल", "डंडारी"],
+                "मंझौल": ["चेरिया बरियारपुर", "खोदावंदपुर", "छौड़ाही", "गढ़पुरा"],
+                "बखरी": ["बखरी", "नावकोठी"]
+            },
+            "समस्तीपुर (Samastipur)": {
+                "समस्तीपुर सदर": ["समस्तीपुर", "कल्याणपुर", "वारिसनगर", "खानपुर", "सरायरंजन", "ताजपुर", "मोरवा", "पूसा"],
+                "दलसिंहसराय": ["दलसिंहसराय", "उजियारपुर", "विद्यापतिनगर"],
+                "रोसड़ा": ["रोसड़ा", "हसनपुर", "बिथान", "सिंघिया", "शिवाजीनगर"],
+                "पटोरी": ["पटोरी", "मोहनपुर", "मोहिउद्दीननगर"]
+            },
+            "पूर्वी चंपारण (East Champaran)": {
+                "मोतिहारी सदर": ["मोतिहारी", "तुरकौलिया", "सुगौली", "बंजरिया", "पीपराकोठी", "कोटवा"],
+                "चकिया": ["चकिया", "कल्याणपुर", "केसरिया", "मेहसी"],
+                "अरेराज": ["अरेराज", "गोविंदगंज", "पहाड़पुर", "संग्रामपुर"],
+                "रक्सौल": ["रक्सौल", "आदापुर", "रामगढ़वा", "छौड़ादानो"],
+                "सिकरहना": ["ढाका", "चिरैया", "घोड़ासहन", "बनकटवा"],
+                "पकड़ीदयाल": ["पकड़ीदयाल", "पताही", "फेनहारा", "मधुबन", "तेतरिया"]
+            },
+            "पश्चिमी चंपारण (West Champaran)": {
+                "बेतिया सदर": ["बेतिया", "चनपटिया", "मझौलिया", "नौतन", "बैरिया", "योगापट्टी", "सिकटा", "मैनाटांड़"],
+                "नरकटियागंज": ["नरकटियागंज", "गौनाहा", "लौरिया", "रामनगर"],
+                "बगहा": ["बगहा-1", "बगहा-2", "मधुबनी", "पिपरासी", "ठकराहां", "भितहां"]
+            }
+        };
+
+        const otherDistricts = [
+            "अररिया (Araria)", "अरवल (Arwal)", "औरंगाबाद (Aurangabad)", "बांका (Banka)",
+            "कैमूर (Kaimur)", "कटिहार (Katihar)", "खगड़िया (Khagaria)", "किशनगंज (Kishanganj)",
+            "लखीसराय (Lakhisarai)", "मधेपुरा (Madhepura)", "मधुबनी (Madhubani)", "मुंगेर (Munger)",
+            "नवादा (Nawada)", "सहरसा (Saharsa)", "शेखपुरा (Sheikhpura)", "शिवहर (Sheohar)",
+            "सीतामढ़ी (Sitamarhi)", "सीवान (Siwan)", "सुपौल (Supaul)", "गोपालगंज (Gopalganj)", "जहानाबाद (Jehanabad)", "जमुई (Jamui)"
+        ];
+        otherDistricts.forEach(d => {
+            const cleanName = d.split(" ")[0];
+            biharData[d] = {
+                [cleanName + " सदर"]: [cleanName + " सदर", cleanName + " प्रखंड-1", cleanName + " प्रखंड-2"]
+            };
+        });
+
+        let appState = JSON.parse(localStorage.getItem('biharZameenSetu_v3')) || {
+            sheetUrl: "",
+            users: [
+                { name: "आशीष सम्राट", phone: "7903492789", district: "पटना (Patna)", date: "2026-12-02" }
+            ],
+            properties: [
+                {
+                    id: "PROP-101",
+                    title: "सगुना मोड़ मेन रोड के पास आवासीय प्लॉट",
+                    district: "पटना (Patna)",
+                    subdiv: "दानापुर",
+                    block: "दानापुर (सगुना/खगौल)",
+                    mauja: "सगुना",
+                    khata: "118",
+                    khesra: "452",
+                    area: "2 कट्ठा",
+                    price: "₹85,00,000",
+                    seller: "राकेश कुमार सिंह",
+                    phone: "7903492789",
+                    status: "Verified"
+                },
+                {
+                    id: "PROP-102",
+                    title: "राजगीर इंटरनेशनल स्टेडियम के समीप प्लॉट",
+                    district: "नालंदा (Nalanda)",
+                    subdiv: "राजगीर",
+                    block: "राजगीर",
+                    mauja: "नेकपुर",
+                    khata: "84",
+                    khesra: "319",
+                    area: "3 कट्ठा",
+                    price: "₹36,00,000",
+                    seller: "मनोज प्रसाद",
+                    phone: "7903492789",
+                    status: "Verified"
+                },
+                {
+                    id: "PROP-103",
+                    title: "संदेश बाजार मुख्य मार्ग से लगी ज़मीन",
+                    district: "भोजपुर (Bhojpur)",
+                    subdiv: "आरा सदर",
+                    block: "संदेश",
+                    mauja: "संदेश",
+                    khata: "56",
+                    khesra: "210",
+                    area: "4 कट्ठा",
+                    price: "₹28,00,000",
+                    seller: "सुनील यादव",
+                    phone: "7903492789",
+                    status: "Pending"
+                }
+            ],
+            leads: []
+        };
+
+        appState.saved = appState.saved || [];
+        function saveState() {
+            try { localStorage.setItem('biharZameenSetu_v3', JSON.stringify(appState)); scheduleCloud(); return true; }
+            catch (err) { return false; }
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMsg').textContent = msg;
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 3000);
+        }
+
+        function initDropdowns() {
+            const districts = Object.keys(biharData).sort();
+            ['recDistrict', 'propDistrict', 'regDistrict'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.innerHTML = districts.map(d => `<option value="${d}">${d}</option>`).join('');
+            });
+
+            const filterEl = document.getElementById('marketFilterDistrict');
+            if (filterEl) {
+                filterEl.innerHTML = `<option value="ALL">सभी 38 ज़िले</option>` + districts.map(d => `<option value="${d}">${d}</option>`).join('');
+            }
+
+            populateSubdivisions('rec');
+            populateSubdivisions('prop');
+        }
+
+        function populateSubdivisions(prefix) {
+            const dist = document.getElementById(prefix + 'District').value;
+            const subdivSelect = document.getElementById(prefix + 'Subdiv');
+            const subdivs = Object.keys(biharData[dist] || {});
+            subdivSelect.innerHTML = `<option value="सभी अनुमंडल">-- सभी अनुमंडल --</option>` +
+                subdivs.map((s, i) => `<option value="${s}" ${i === 0 ? 'selected' : ''}>${s}</option>`).join('');
+            populateBlocks(prefix);
+        }
+
+        function populateBlocks(prefix) {
+            const dist = document.getElementById(prefix + 'District').value;
+            const subdiv = document.getElementById(prefix + 'Subdiv').value;
+            const blockSelect = document.getElementById(prefix + 'Block');
+            let blocks = [];
+            if (biharData[dist] && biharData[dist][subdiv]) {
+                blocks = biharData[dist][subdiv];
+            } else if (biharData[dist]) {
+                Object.values(biharData[dist]).forEach(arr => blocks.push(...arr));
+            }
+            blockSelect.innerHTML = `<option value="सभी प्रखंड">-- सभी प्रखंड --</option>` +
+                blocks.map((b, i) => `<option value="${b}" ${i === 0 ? 'selected' : ''}>${b}</option>`).join('');
+        }
+
+        function generateRecordDocument(type) {
+            const dist = document.getElementById('recDistrict').value;
+            const subdiv = document.getElementById('recSubdiv').value;
+            const block = document.getElementById('recBlock').value;
+            const mauja = document.getElementById('recMauja').value || "—";
+            const owner = document.getElementById('recOwnerName').value || "—";
+            const khata = document.getElementById('recKhata').value || "—";
+            const khesra = document.getElementById('recKhesra').value || "—";
+            const jamabandi = document.getElementById('recJamabandi').value || "पंजी-II अद्यतन";
+
+            const outBox = document.getElementById('documentOutputBox');
+            const docTitle = document.getElementById('docTitle');
+            const docBody = document.getElementById('docBody');
+            outBox.classList.remove('hidden');
+
+            const officialLink = type === 'panji'
+                ? "https://emutation.bihar.gov.in/biharBhumireport/ViewJamabandi"
+                : "https://land.bihar.gov.in/Ror2025/RoR.aspx";
+            const officialBtnText = type === 'panji'
+                ? "सरकारी जमाबंदी पंजी-II खोलें ↗"
+                : "सरकारी अपना खाता (RoR 2025) खोलें ↗";
+
+            docTitle.textContent = type === 'panji'
+                ? "जमाबंदी पंजी-II विवरण एवं लगान रसीद प्रारूप"
+                : "डिजिटल खतियान (अपना खाता - RoR 2025) प्रारूप";
+
+            docBody.innerHTML = `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-800 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+                    <div><span class="text-slate-400 block">ज़िला:</span><strong>${dist}</strong></div>
+                    <div><span class="text-slate-400 block">अनुमंडल:</span><strong>${subdiv}</strong></div>
+                    <div><span class="text-slate-400 block">प्रखंड/अंचल:</span><strong>${block}</strong></div>
+                    <div><span class="text-slate-400 block">मौजा:</span><strong>${mauja}</strong></div>
+                </div>
+                <table class="w-full border border-slate-300 dark:border-slate-700 text-left text-xs sm:text-sm">
+                    <tr class="bg-emerald-50 dark:bg-emerald-950/60 border-b border-slate-300 dark:border-slate-700">
+                        <th class="p-2.5 border-r border-slate-300 dark:border-slate-700">प्लॉट / खेसरा नं.</th>
+                        <th class="p-2.5 border-r border-slate-300 dark:border-slate-700">खाता नं.</th>
+                        <th class="p-2.5 border-r border-slate-300 dark:border-slate-700">रैयत का नाम</th>
+                        <th class="p-2.5">रकबा / विवरण</th>
+                    </tr>
+                    <tr>
+                        <td class="p-2.5 border-r border-slate-300 dark:border-slate-700 font-bold text-blue-700 dark:text-blue-300">${khesra}</td>
+                        <td class="p-2.5 border-r border-slate-300 dark:border-slate-700 font-bold text-emerald-700 dark:text-emerald-300">${khata}</td>
+                        <td class="p-2.5 border-r border-slate-300 dark:border-slate-700 font-bold">${owner}</td>
+                        <td class="p-2.5">${jamabandi}</td>
+                    </tr>
+                </table>
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 dark:bg-amber-950/40 p-3 rounded-xl border border-amber-200 dark:border-amber-800 text-xs">
+                    <span>सरकारी वेबसाइट पर मूल रिकॉर्ड देखने के लिए:</span>
+                    <a href="${officialLink}" target="_blank" class="bg-emerald-700 text-white font-bold px-3.5 py-2 rounded-lg">${officialBtnText}</a>
+                </div>
+            `;
+            outBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyAndOpenOfficial(type) {
+            const khesra = document.getElementById('recKhesra').value.trim();
+            const khata = document.getElementById('recKhata').value.trim();
+            const copyVal = khesra || khata || document.getElementById('recDistrict').value;
+            navigator.clipboard.writeText(copyVal);
+            showToast(`"${copyVal}" कॉपी हो गया! पोर्टल खुल रहा है...`);
+            const url = type === 'panji'
+                ? "https://emutation.bihar.gov.in/biharBhumireport/ViewJamabandi"
+                : "https://land.bihar.gov.in/Ror2025/RoR.aspx";
+            window.open(url, '_blank');
+        }
+
+        function shareDocOnWhatsApp() {
+            const dist = document.getElementById('recDistrict').value;
+            const block = document.getElementById('recBlock').value;
+            const mauja = document.getElementById('recMauja').value || "N/A";
+            const khata = document.getElementById('recKhata').value || "N/A";
+            const khesra = document.getElementById('recKhesra').value || "N/A";
+            const owner = document.getElementById('recOwnerName').value || "N/A";
+            const msg = `*बिहार जमीन सेतु - भूमि विवरण*%0Aज़िला: ${dist}%0Aप्रखंड: ${block}%0Aमौजा: ${mauja}%0Aप्लॉट/खेसरा: ${khesra}%0Aखाता: ${khata}%0Aरैयत: ${owner}`;
+            window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${msg}`, '_blank');
+        }
+
+        const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const statusCls = s => s === 'Verified' ? 'bg-emerald-100 text-emerald-800' : s === 'Rejected' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800';
+        const statusTxt = s => s === 'Verified' ? 'सत्यापित' : s === 'Rejected' ? 'अस्वीकृत' : 'जाँच जारी';
+        const DOC_TYPES = [['jamabandi','जमाबंदी / पंजी-II'],['rasid','लगान रसीद'],['idproof','विक्रेता ID'],['dakhil','दाखिल-खारिज'],['deed','केवाला / रजिस्ट्री']];
+        const VERIFY_STEPS = ['जमाबंदी / पंजी-II सरकारी पोर्टल से मिलाई','लगान रसीद सही है','रिकॉर्ड में नाम = विक्रेता का नाम','ID प्रमाण सही है','लोकेशन / नक्शा मेल खाता है','विक्रेता से फोन पर बात हुई'];
+
+        function readFileData(file, maxW, q) {
+            return new Promise(res => {
+                if (!file) return res(null);
+                if (file.type === 'application/pdf') return res({ pdf: true, name: file.name });
+                const r = new FileReader();
+                r.onload = () => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const sc = Math.min(1, maxW / img.width);
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+                        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                        res({ img: c.toDataURL('image/jpeg', q), name: file.name });
+                    };
+                    img.onerror = () => res(null);
+                    img.src = r.result;
+                };
+                r.onerror = () => res(null);
+                r.readAsDataURL(file);
+            });
+        }
+
+        function useMyLocation() {
+            if (!navigator.geolocation) return showToast('इस फोन में लोकेशन उपलब्ध नहीं है');
+            navigator.geolocation.getCurrentPosition(pos => {
+                document.getElementById('propLat').value = pos.coords.latitude.toFixed(6);
+                document.getElementById('propLng').value = pos.coords.longitude.toFixed(6);
+                showToast('लोकेशन भर दी गई!');
+            }, () => showToast('लोकेशन की अनुमति दें'), { enableHighAccuracy: true, timeout: 10000 });
+        }
+
+        function mapsUrl(p) {
+            if (p.mapLink) return p.mapLink;
+            if (p.lat && p.lng) return `https://www.google.com/maps?q=${p.lat},${p.lng}`;
+            return 'https://www.google.com/maps/search/' + encodeURIComponent([p.mauja, p.block, p.district].filter(x => x && x !== '—').join(' '));
+        }
+
+        function getProfile() { try { return JSON.parse(localStorage.getItem('biharZameenSetu_profile')) || null; } catch (e) { return null; } }
+
+        function prefillSeller() {
+            const pr = getProfile(); if (!pr) return;
+            const n = document.getElementById('propSeller'), p = document.getElementById('propPhone');
+            if (!n.value) n.value = pr.name; if (!p.value) p.value = pr.phone;
+        }
+
+        async function submitNewProperty(e) {
+            e.preventDefault();
+            const g = id => document.getElementById(id).value.trim();
+            const f = id => document.getElementById(id).files[0];
+            const btn = document.getElementById('sellSubmitBtn');
+            btn.disabled = true; btn.textContent = 'फोटो/दस्तावेज़ अपलोड हो रहे हैं...';
+            const naksha = await readFileData(f('propNaksha'), 1200, 0.7);
+            const photos = [];
+            for (const file of [...document.getElementById('propPhotos').files].slice(0, 3)) {
+                const d = await readFileData(file, 800, 0.6); if (d && d.img) photos.push(d.img);
+            }
+            const docs = [];
+            for (const [k, label] of DOC_TYPES) {
+                const d = await readFileData(f('doc_' + k), 1000, 0.6);
+                if (d) docs.push({ key: k, label, ...d });
+            }
+            let lat = g('propLat'), lng = g('propLng'); const link = g('propMapLink');
+            if ((!lat || !lng) && link) {
+                const m = link.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || link.match(/[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/);
+                if (m) { lat = m[1]; lng = m[2]; }
+            }
+            const p = {
+                id: 'PROP-' + Date.now().toString().slice(-6),
+                title: g('propTitle') || ((g('propType') || 'ज़मीन') + ' — ' + (g('propMauja') || g('propBlock') || g('propDistrict')) + ', ' + g('propArea')), type: g('propType'), facing: g('propFacing'),
+                district: g('propDistrict'), subdiv: g('propSubdiv'), block: g('propBlock'),
+                mauja: g('propMauja') || '—', khata: g('propKhata') || '—', khesra: g('propKhesra') || '—',
+                area: g('propArea'), price: g('propPrice'), negotiable: document.getElementById('propNegotiable').checked,
+                roadDist: g('propRoadDist'), roadType: g('propRoadType'), roadWidth: g('propRoadWidth'), path: g('propPath'),
+                landmark: g('propLandmark'),
+                amenities: [...document.querySelectorAll('.amen:checked')].map(x => x.value),
+                boundary: { उत्तर: g('propN'), दक्षिण: g('propS'), पूरब: g('propE'), पश्चिम: g('propW') },
+                notes: g('propNotes'), mapLink: link, lat, lng,
+                nakshaImg: naksha, photos, docs,
+                seller: g('propSeller'), phone: g('propPhone'),
+                status: 'Pending', checks: {}, date: new Date().toLocaleDateString('hi-IN')
+            };
+            appState.properties.unshift(p);
+            btn.disabled = false; btn.textContent = 'ज़मीन जमा करें';
+            if (!saveState()) {
+                appState.properties.shift();
+                return showToast('फोटो/दस्तावेज़ बहुत ज़्यादा हैं — कम या छोटी फाइल डालें');
+            }
+            const { nakshaImg, photos: _p, docs: _d, ...meta } = p;
+            syncToGoogleSheet('NEW_PROPERTY', { ...meta, boundary: JSON.stringify(p.boundary), amenities: p.amenities.join(', '), docsList: docs.map(d => d.label).join(', ') });
+            e.target.reset(); prefillSeller();
+            showToast('जमा हो गया! दस्तावेज़ जाँच के बाद आपकी ज़मीन लाइव होगी।');
+        }
+
+        function priceNum(p) { return parseInt(String(p.price).replace(/[^0-9]/g, '')) || 0; }
+
+        function renderPublicProperties() {
+            const filterDist = document.getElementById('marketFilterDistrict').value;
+            const typ = (document.getElementById('marketFilterType') || {}).value || 'ALL';
+            const sort = (document.getElementById('marketSort') || {}).value || 'new';
+            const q = (document.getElementById('marketSearchInput')?.value || '').toLowerCase();
+            const listEl = document.getElementById('publicPropertiesList');
+            const _v = appState.properties.filter(p => p.status === 'Verified');
+            document.getElementById('heroVerified').textContent = _v.length;
+            document.getElementById('heroDistricts').textContent = new Set(_v.map(p => p.district)).size;
+            let list = appState.properties.filter(p => p.status === 'Verified' &&
+                (filterDist === 'ALL' || p.district === filterDist) && (typ === 'ALL' || p.type === typ) &&
+                [p.title, p.mauja, p.khesra, p.block, p.landmark].join(' ').toLowerCase().includes(q));
+            if (sort === 'low') list.sort((a, b) => priceNum(a) - priceNum(b));
+            if (sort === 'high') list.sort((a, b) => priceNum(b) - priceNum(a));
+            if (list.length === 0) {
+                listEl.innerHTML = '<div class="col-span-full bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500">कोई सत्यापित प्रॉपर्टी नहीं मिली। फ़िल्टर बदलकर देखें।</div>';
+                return;
+            }
+            listEl.innerHTML = list.map(p => {
+                const thumb = (p.photos && p.photos[0]) || (p.nakshaImg && p.nakshaImg.img) || '';
+                const saved = appState.saved.includes(p.id);
+                return `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm card-hover overflow-hidden flex flex-col">
+                    <div class="relative h-36 bg-gradient-to-br from-emerald-100 to-amber-100 dark:from-emerald-950 dark:to-slate-800 flex items-center justify-center text-4xl cursor-pointer" onclick="openDetail('${p.id}')">
+                        ${thumb ? `<img src="${thumb}" class="w-full h-full object-cover" alt="">` : '🏞️'}
+                        <span class="absolute top-2 left-2 text-[11px] font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">✔ सत्यापित</span>
+                        <button onclick="event.stopPropagation();toggleSave('${p.id}')" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 text-base ${saved ? 'text-rose-600' : 'text-slate-400'}">♥</button>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="text-lg font-extrabold price-grad dark:text-emerald-300">${esc(p.price)}${p.negotiable ? ' <span class="text-[10px] font-semibold text-slate-400">(बातचीत)</span>' : ''}</span>
+                                ${p.type ? `<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">${esc(p.type)}</span>` : ''}
+                            </div>
+                            <h4 class="text-sm font-extrabold">${esc(p.title)}</h4>
+                            <p class="text-[11px] text-slate-500 mt-1">${esc(p.district)} • ${esc(p.block)} (मौजा: ${esc(p.mauja)})</p>
+                            <div class="grid grid-cols-3 gap-2 my-2.5 bg-slate-50 dark:bg-slate-800 p-2 rounded-xl text-xs">
+                                <div><span class="text-slate-400 block text-[10px]">खाता</span><strong>${esc(p.khata)}</strong></div>
+                                <div><span class="text-slate-400 block text-[10px]">प्लॉट</span><strong>${esc(p.khesra)}</strong></div>
+                                <div><span class="text-slate-400 block text-[10px]">रकबा</span><strong>${esc(p.area)}</strong></div>
+                            </div>
+                            ${(p.roadDist || p.roadType) ? `<p class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">🛣️ ${esc(p.roadDist || '')} ${p.roadType ? '• ' + esc(p.roadType) : ''}</p>` : ''}
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="openDetail('${p.id}')" class="gold-btn font-extrabold py-2 rounded-xl text-xs">पूरा विवरण / नक्शा</button>
+                            <a href="${esc(mapsUrl(p))}" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-xl text-xs text-center">📍 Google Maps</a>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function toggleSave(id) {
+            const i = appState.saved.indexOf(id);
+            if (i >= 0) appState.saved.splice(i, 1); else appState.saved.push(id);
+            saveState(); renderPublicProperties();
+            showToast(i >= 0 ? 'सेव लिस्ट से हटाया' : 'सेव कर लिया गया ♥');
+        }
+
+        function closeDetail() { document.getElementById('detailModal').classList.add('hidden'); }
+
+        function openDetail(id, mode) {
+            const p = appState.properties.find(x => x.id === id); if (!p) return;
+            const admin = mode === 'admin';
+            const row = (k, v) => v ? `<div class="flex justify-between gap-4 py-1.5 border-b border-slate-100 dark:border-slate-800 text-xs"><span class="text-slate-500 shrink-0">${k}</span><strong class="text-right">${esc(v)}</strong></div>` : '';
+            const imgs = [];
+            if (p.nakshaImg && p.nakshaImg.img) imgs.push(['नक्शा', p.nakshaImg.img]);
+            (p.photos || []).forEach((s, i) => imgs.push(['फोटो ' + (i + 1), s]));
+            const gallery = imgs.length ? `<div class="flex gap-2 overflow-x-auto no-scrollbar mb-3">${imgs.map(([t, s]) => `<div class="shrink-0"><img src="${s}" class="h-44 rounded-xl border border-slate-200 dark:border-slate-700"><p class="text-[10px] text-center text-slate-400 mt-0.5">${t}</p></div>`).join('')}</div>` : '';
+            const nakshaPdf = p.nakshaImg && p.nakshaImg.pdf ? `<p class="text-xs text-slate-500 mb-2">📄 नक्शा PDF: ${esc(p.nakshaImg.name)}</p>` : '';
+            const map = (p.lat && p.lng)
+                ? `<iframe class="w-full h-52 rounded-xl border border-slate-200 dark:border-slate-700 mb-2" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(p.lat + ',' + p.lng)}&z=16&output=embed"></iframe>` : '';
+            const b = p.boundary || {};
+            const bnd = Object.keys(b).filter(k => b[k]).map(k => row(k + ' में', b[k])).join('');
+            const base = `
+                <div class="pr-8">
+                    <div class="flex flex-wrap gap-1.5 mb-1.5"><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${statusCls(p.status)}">${statusTxt(p.status)}</span>${p.type ? `<span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">${esc(p.type)}</span>` : ''}</div>
+                    <h3 class="text-base font-extrabold">${esc(p.title)}</h3>
+                    <p class="text-lg font-extrabold text-emerald-700 dark:text-emerald-300 my-1">${esc(p.price)} ${p.negotiable ? '<span class="text-xs font-semibold text-slate-400">(बातचीत संभव)</span>' : ''}</p>
+                </div>
+                ${gallery}${nakshaPdf}${map}
+                <a href="${esc(mapsUrl(p))}" target="_blank" class="block text-center bg-blue-600 text-white font-bold py-2.5 rounded-xl text-xs mb-3">📍 Google Maps में खोलें / रास्ता देखें</a>
+                <div class="mb-3">
+                    ${row('स्थान', p.district + ' • ' + p.block)}${row('मौजा / खाता / प्लॉट', p.mauja + ' / ' + p.khata + ' / ' + p.khesra)}${row('रकबा', p.area)}${row('दिशा', p.facing)}
+                    ${row('मेन रोड से दूरी', p.roadDist)}${row('सड़क का प्रकार', p.roadType)}${row('रास्ते की चौड़ाई', p.roadWidth)}${row('प्लॉट तक रास्ता', p.path)}${row('पास का स्थान', p.landmark)}
+                    ${bnd}${row('सुविधाएँ', (p.amenities || []).join(', '))}${row('अन्य जानकारी', p.notes)}
+                </div>`;
+            let foot;
+            if (admin) {
+                const docs = (p.docs || []).map(d => `<div class="border border-slate-200 dark:border-slate-700 rounded-xl p-2"><p class="text-[11px] font-bold mb-1">${esc(d.label)}</p>${d.img ? `<img src="${d.img}" class="w-full rounded-lg">` : `<p class="text-[11px] text-slate-500">📄 PDF: ${esc(d.name)}</p>`}</div>`).join('') || '<p class="text-xs text-slate-400">कोई दस्तावेज़ अपलोड नहीं हुआ</p>';
+                const checks = VERIFY_STEPS.map((s, i) => `<label class="flex items-center gap-2 text-xs py-1"><input type="checkbox" ${p.checks && p.checks[i] ? 'checked' : ''} onchange="setCheck('${p.id}',${i},this.checked)"> ${s}</label>`).join('');
+                foot = `
+                    <div class="rounded-xl bg-slate-50 dark:bg-slate-800 p-3 mb-3 text-xs">विक्रेता: <strong>${esc(p.seller)}</strong> • <a class="text-blue-600 font-bold" href="tel:${esc(p.phone)}">${esc(p.phone)}</a></div>
+                    <h4 class="text-sm font-extrabold mb-2">अपलोड किए गए दस्तावेज़</h4><div class="grid grid-cols-2 gap-2 mb-3">${docs}</div>
+                    <h4 class="text-sm font-extrabold mb-1">सत्यापन चेकलिस्ट</h4><div class="mb-3">${checks}</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="approveById('${p.id}')" class="bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs">✔ सत्यापित करके लाइव करें</button>
+                        <button onclick="rejectById('${p.id}')" class="bg-rose-600 text-white font-bold py-2.5 rounded-xl text-xs">✖ अस्वीकार करें</button>
+                    </div>`;
+            } else {
+                const n = VERIFY_STEPS.filter((s, i) => p.checks && p.checks[i]).length;
+                const wa = encodeURIComponent(`नमस्ते बिहार जमीन सेतु, मुझे इस प्लॉट में रुचि है:\n*${p.title}*\nज़िला: ${p.district}, मौजा: ${p.mauja}\nप्लॉट: ${p.khesra}, रकबा: ${p.area}\nकीमत: ${p.price}\nID: ${p.id}`);
+                foot = `
+                    ${p.status === 'Verified' && n ? `<p class="text-[11px] text-emerald-700 dark:text-emerald-300 font-bold mb-2">✔ हमारी टीम ने ${n}/${VERIFY_STEPS.length} जाँच पूरी की हैं</p>` : ''}
+                    ${p.status === 'Rejected' && p.rejectReason ? `<p class="text-xs bg-rose-50 text-rose-700 rounded-xl p-2.5 mb-2">कारण: ${esc(p.rejectReason)}</p>` : ''}
+                    <div class="grid grid-cols-3 gap-2">
+                        <a href="https://wa.me/${OWNER_WHATSAPP}?text=${wa}" target="_blank" class="bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs text-center">WhatsApp</a>
+                        <button onclick="expressInterest('${p.id}')" class="bg-slate-900 dark:bg-slate-700 text-white font-bold py-2.5 rounded-xl text-xs">कॉल बैक</button>
+                        <button onclick="shareProp('${p.id}')" class="bg-amber-500 text-slate-950 font-bold py-2.5 rounded-xl text-xs">शेयर</button>
+                    </div>`;
+            }
+            document.getElementById('detailBody').innerHTML = base + foot;
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function setCheck(id, i, v) {
+            const p = appState.properties.find(x => x.id === id);
+            p.checks = p.checks || {}; p.checks[i] = v; saveState();
+        }
+        function approveById(id) {
+            const p = appState.properties.find(x => x.id === id);
+            const done = VERIFY_STEPS.filter((s, i) => p.checks && p.checks[i]).length;
+            if (done < VERIFY_STEPS.length && !confirm(`सिर्फ़ ${done}/${VERIFY_STEPS.length} जाँच पूरी हैं। फिर भी लाइव करें?`)) return;
+            p.status = 'Verified'; p.rejectReason = ''; saveState(); closeDetail(); renderOwnerDashboard(); showToast('प्रॉपर्टी सत्यापित होकर लाइव हो गई!');
+        }
+        function rejectById(id) {
+            const r = prompt('अस्वीकार करने का कारण (विक्रेता को दिखेगा):'); if (r === null) return;
+            const p = appState.properties.find(x => x.id === id);
+            p.status = 'Rejected'; p.rejectReason = r; saveState(); closeDetail(); renderOwnerDashboard(); showToast('प्रॉपर्टी अस्वीकार की गई');
+        }
+        function shareProp(id) {
+            const p = appState.properties.find(x => x.id === id);
+            const text = `${p.title} — ${p.price}, ${p.area}, ${p.district}\n${mapsUrl(p)}`;
+            if (navigator.share) navigator.share({ title: p.title, text }).catch(() => {});
+            else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+        }
+
+        function expressInterest(id) {
+            const p = appState.properties.find(x => x.id === id); if (!p) return;
+            const pr = getProfile();
+            const buyerName = pr ? pr.name : prompt('अपना नाम लिखें:'); if (!buyerName) return;
+            const buyerPhone = pr ? pr.phone : prompt('अपना मोबाइल नंबर लिखें:'); if (!buyerPhone) return;
+            const lead = { propId: id, propTitle: p.title, buyerName, buyerPhone, date: new Date().toLocaleDateString('hi-IN') };
+            appState.leads.unshift(lead); saveState(); syncToGoogleSheet('NEW_LEAD', lead);
+            showToast('आपकी रुचि दर्ज हो गई है! जल्द संपर्क किया जाएगा।');
+        }
+
+        async function saveProfile(e) {
+            e.preventDefault();
+            const v = id => document.getElementById(id).value.trim();
+            const old = getProfile() || {};
+            let photo = old.photo || '';
+            const d = await readFileData(document.getElementById('pfPhoto').files[0], 300, 0.7);
+            if (d && d.img) photo = d.img;
+            const pr = { name: v('pfName'), phone: v('pfPhone'), email: v('pfEmail'), district: v('pfDistrict'), role: v('pfRole'), address: v('pfAddress'), about: v('pfAbout'), photo };
+            try { localStorage.setItem('biharZameenSetu_profile', JSON.stringify(pr)); } catch (err) { return showToast('फोटो छोटी डालें'); }
+            if (!appState.users.some(u => u.phone === pr.phone)) {
+                const u = { name: pr.name, phone: pr.phone, district: pr.district, date: new Date().toLocaleDateString('hi-IN') };
+                appState.users.unshift(u); saveState(); syncToGoogleSheet('NEW_USER', u);
+            }
+            showToast('प्रोफाइल सेव हो गया!'); renderProfile();
+        }
+
+        function renderProfile() {
+            const pr = getProfile();
+            const set = (id, val) => { document.getElementById(id).value = val || ''; };
+            if (pr) {
+                set('pfName', pr.name); set('pfPhone', pr.phone); set('pfEmail', pr.email); set('pfDistrict', pr.district);
+                set('pfRole', pr.role); set('pfAddress', pr.address); set('pfAbout', pr.about);
+                document.getElementById('pfHeadName').textContent = pr.name;
+                document.getElementById('pfHeadSub').textContent = [pr.role, pr.district, pr.phone].filter(Boolean).join(' • ');
+                document.getElementById('pfAvatar').innerHTML = pr.photo ? `<img src="${pr.photo}" class="w-full h-full object-cover">` : esc(pr.name.charAt(0));
+            }
+            const mine = pr ? appState.properties.filter(p => p.phone === pr.phone) : [];
+            document.getElementById('pfListings').innerHTML = mine.length ? mine.map(p => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                    <div class="min-w-0"><strong class="block truncate">${esc(p.title)}</strong><span class="text-[11px] text-slate-500">${esc(p.price)} • ${esc(p.district)}</span>${p.status === 'Rejected' && p.rejectReason ? `<span class="block text-[11px] text-rose-600">कारण: ${esc(p.rejectReason)}</span>` : ''}</div>
+                    <div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${statusCls(p.status)}">${statusTxt(p.status)}</span><button onclick="openDetail('${p.id}')" class="text-blue-600 font-bold">देखें</button></div>
+                </div>`).join('') : `<p class="text-slate-400">${pr ? 'अभी कोई लिस्टिंग नहीं। "नई ज़मीन" दबाकर शुरू करें।' : 'प्रोफाइल सेव करने के बाद आपकी लिस्टिंग यहाँ दिखेंगी।'}</p>`;
+            const saved = appState.properties.filter(p => appState.saved.includes(p.id));
+            document.getElementById('pfSaved').innerHTML = saved.length ? saved.map(p => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                    <div class="min-w-0"><strong class="block truncate">${esc(p.title)}</strong><span class="text-[11px] text-slate-500">${esc(p.price)} • ${esc(p.district)}</span></div>
+                    <button onclick="openDetail('${p.id}')" class="text-blue-600 font-bold shrink-0">देखें</button>
+                </div>`).join('') : '<p class="text-slate-400">ज़मीन के कार्ड पर ♥ दबाकर यहाँ सेव करें।</p>';
+        }
+
+
+        let _taps = 0, _tapT;
+        function logoTap() { _taps++; clearTimeout(_tapT); _tapT = setTimeout(() => _taps = 0, 1500); if (_taps >= 5) { _taps = 0; openSection('admin'); } }
+        function updateHero() {
+            const v = document.getElementById('heroVerified'), u = document.getElementById('heroUsers');
+            if (v) v.textContent = appState.properties.filter(p => p.status === 'Verified').length;
+            if (u) u.textContent = appState.users.length;
+        }
+        const FB_KEY = 'bzs_fb', BK_KEY = 'bzs_lastBackup', AUTO_KEY = 'bzs_autoCloud';
+        const fbUrl = () => (localStorage.getItem(FB_KEY) || '').replace(/\/+$/, '');
+        const backupObj = () => ({ app: 'BiharZameenSetu', version: 1, date: new Date().toISOString(), state: appState, profile: getProfile() });
+        function markBackup() { localStorage.setItem(BK_KEY, new Date().toLocaleString('hi-IN')); updateBackupInfo(); }
+        function updateBackupInfo() {
+            const el = document.getElementById('backupInfo'); if (!el) return;
+            const last = localStorage.getItem(BK_KEY);
+            el.textContent = last ? 'आखिरी बैकअप: ' + last : 'अभी तक कोई बैकअप नहीं लिया — कृपया बैकअप डाउनलोड करें';
+            document.getElementById('fbUrlInput').value = localStorage.getItem(FB_KEY) || '';
+            document.getElementById('fbAuto').checked = localStorage.getItem(AUTO_KEY) === '1';
+        }
+        function downloadBackup() {
+            const blob = new Blob([JSON.stringify(backupObj())], { type: 'application/json' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+            a.download = 'BiharZameenSetu_Backup_' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
+            markBackup(); showToast('बैकअप डाउनलोड हो गया');
+        }
+        function applyBackup(o) {
+            appState = o.state; appState.saved = appState.saved || []; appState.leads = appState.leads || []; appState.users = appState.users || [];
+            saveState();
+            if (o.profile) localStorage.setItem('biharZameenSetu_profile', JSON.stringify(o.profile));
+            renderOwnerDashboard(); renderPublicProperties(); updateHero(); showToast('बैकअप रिस्टोर हो गया ✔');
+        }
+        function restoreBackup(input) {
+            const f = input.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = () => {
+                try {
+                    const o = JSON.parse(r.result);
+                    if (!o.state || !Array.isArray(o.state.properties)) throw 0;
+                    if (confirm('मौजूदा डेटा बैकअप वाले डेटा से बदल जाएगा। जारी रखें?')) applyBackup(o);
+                } catch (e) { showToast('यह सही बैकअप फ़ाइल नहीं है'); }
+                input.value = '';
+            };
+            r.readAsText(f);
+        }
+        function saveFbSettings() {
+            localStorage.setItem(FB_KEY, document.getElementById('fbUrlInput').value.trim());
+            localStorage.setItem(AUTO_KEY, document.getElementById('fbAuto').checked ? '1' : '0');
+            showToast('क्लाउड सेटिंग सेव हो गई');
+        }
+        async function cloudPush(silent) {
+            const u = fbUrl(); if (!u) { if (silent !== true) showToast('पहले Firebase URL डालकर सेव करें'); return; }
+            try {
+                const r = await fetch(u + '/bzs_backup.json', { method: 'PUT', body: JSON.stringify(backupObj()) });
+                if (!r.ok) throw 0; markBackup(); if (silent !== true) showToast('क्लाउड पर बैकअप हो गया ☁️');
+            } catch (e) { if (silent !== true) showToast('क्लाउड बैकअप नहीं हुआ — URL और Rules जाँचें'); }
+        }
+        async function cloudPull() {
+            const u = fbUrl(); if (!u) return showToast('पहले Firebase URL डालकर सेव करें');
+            try {
+                const r = await fetch(u + '/bzs_backup.json'); const o = await r.json();
+                if (!o || !o.state) return showToast('क्लाउड पर कोई बैकअप नहीं मिला');
+                if (confirm('क्लाउड वाला बैकअप (' + (o.date || '').slice(0, 10) + ') वापस लाएँ? मौजूदा डेटा बदल जाएगा।')) applyBackup(o);
+            } catch (e) { showToast('क्लाउड से नहीं ला सके'); }
+        }
+        let _cloudT;
+        function scheduleCloud() { if (localStorage.getItem(AUTO_KEY) === '1' && fbUrl()) { clearTimeout(_cloudT); _cloudT = setTimeout(() => cloudPush(true), 3000); } }
+
+        function registerPublicUser(e) {
+            e.preventDefault();
+            const user = {
+                name: document.getElementById('regName').value,
+                phone: document.getElementById('regPhone').value,
+                district: document.getElementById('regDistrict').value,
+                date: new Date().toLocaleDateString('hi-IN')
+            };
+            appState.users.unshift(user);
+            saveState();
+            syncToGoogleSheet("NEW_USER", user);
+            e.target.reset();
+            showToast("स्वागत है " + user.name + "! आपका खाता सक्रिय हो गया है।");
+        }
+
+        function calculateLandArea() {
+            const sqftPerKattha = parseFloat(document.getElementById('laggiSize').value);
+            const kattha = parseFloat(document.getElementById('inputKattha').value) || 0;
+            const totalSqft = kattha * sqftPerKattha;
+            const decimal = totalSqft / 435.6;
+            const dhur = kattha * 20;
+            const acre = decimal / 100;
+
+            document.getElementById('outSqft').textContent = totalSqft.toFixed(2);
+            document.getElementById('outDecimal').textContent = decimal.toFixed(3);
+            document.getElementById('outDhur').textContent = dhur.toFixed(2);
+            document.getElementById('outAcre').textContent = acre.toFixed(4);
+        }
+
+        function calculateRegistryFee() {
+            const val = parseFloat(document.getElementById('regPropertyValue').value) || 0;
+            const type = document.getElementById('regBuyerType').value;
+            let stampRate = 0.057, regRate = 0.019;
+            if (type === 'male') { stampRate = 0.063; regRate = 0.021; }
+            if (type === 'joint') { stampRate = 0.060; regRate = 0.020; }
+
+            const stamp = Math.round(val * stampRate);
+            const reg = Math.round(val * regRate);
+            document.getElementById('outStampDuty').textContent = "₹" + stamp.toLocaleString('en-IN');
+            document.getElementById('outRegFee').textContent = "₹" + reg.toLocaleString('en-IN');
+            document.getElementById('outTotalRegCost').textContent = "₹" + (stamp + reg).toLocaleString('en-IN');
+        }
+
+        function verifyOwnerPin() {
+            if (document.getElementById('ownerPinInput').value.trim() === OWNER_PASSWORD) {
+                isAdminAuthenticated = true;
+                document.getElementById('adminLoginCard').classList.add('hidden');
+                document.getElementById('adminDashboardContent').classList.remove('hidden');
+                renderOwnerDashboard();
+                showToast("एडमिन पैनल में स्वागत है!");
+            } else {
+                alert("गलत पासवर्ड! कृपया सही मालिक पासवर्ड दर्ज करें।");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            document.getElementById('ownerPinInput').value = "";
+            document.getElementById('adminDashboardContent').classList.add('hidden');
+            document.getElementById('adminLoginCard').classList.remove('hidden');
+            openSection('panji');
+        }
+
+        function renderOwnerDashboard() {
+            updateBackupInfo();
+            document.getElementById('statTotalUsers').textContent = appState.users.length;
+            document.getElementById('statVerifiedProps').textContent = appState.properties.filter(p => p.status === "Verified").length;
+            document.getElementById('statPendingProps').textContent = appState.properties.filter(p => p.status === "Pending").length;
+            document.getElementById('statTotalLeads').textContent = appState.leads.length;
+            document.getElementById('googleSheetUrlInput').value = appState.sheetUrl || "";
+
+            document.getElementById('ownerPropertyTableBody').innerHTML = appState.properties.map((p, idx) => `
+                <tr>
+                    <td class="p-2.5"><strong>${p.title}</strong><br><span class="text-[11px] text-slate-500">${p.district} - ${p.block}</span></td>
+                    <td class="p-2.5">खाता: ${p.khata}<br>प्लॉट: ${p.khesra}</td>
+                    <td class="p-2.5">${p.area}<br><strong class="text-emerald-600">${p.price}</strong></td>
+                    <td class="p-2.5">${p.seller}<br><span class="text-[11px] text-slate-500">${p.phone}</span></td>
+                    <td class="p-2.5">
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${statusCls(p.status)}">
+                            ${statusTxt(p.status)}
+                        </span>
+                    </td>
+                    <td class="p-2.5 space-x-1">
+                        <button onclick="openDetail('${p.id}','admin')" class="bg-blue-600 text-white px-2 py-1 rounded text-[11px] font-bold">दस्तावेज़ जाँचें</button>
+                        <button onclick="deleteProperty(${idx})" class="bg-rose-100 text-rose-700 px-2 py-1 rounded text-[11px] font-bold">हटाएं</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            document.getElementById('ownerUsersList').innerHTML = appState.users.map(u => `
+                <div class="p-2.5 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between">
+                    <span><strong>${u.name}</strong> (${u.phone}) - ${u.district}</span>
+                    <span class="text-slate-400">${u.date}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('ownerLeadsList').innerHTML = appState.leads.length === 0
+                ? `<p class="text-slate-400">अभी कोई नई लीड नहीं है।</p>`
+                : appState.leads.map(l => `
+                    <div class="p-2.5 bg-blue-50/50 dark:bg-blue-950/40 rounded-xl border border-blue-200 dark:border-blue-800">
+                        <strong>${l.buyerName}</strong> (${l.buyerPhone}) — ${l.propTitle} (${l.date})
+                    </div>
+                `).join('');
+        }
+
+        function exportOwnerCSV() {
+            let csv = "ID,Title,Type,District,Block,Mauja,Khata,Khesra,Area,Price,Seller,Phone,Status,RoadDist,MapLink\n";
+            appState.properties.forEach(p => {
+                csv += `"${p.id}","${p.title}","${p.type||""}","${p.district}","${p.block}","${p.mauja}","${p.khata}","${p.khesra}","${p.area}","${p.price}","${p.seller}","${p.phone}","${p.status}","${p.roadDist||""}","${p.mapLink||""}"\n`;
+            });
+            const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "Bihar_Zameen_Setu_Report.csv";
+            a.click();
+        }
+
+        function approveProperty(idx) {
+            appState.properties[idx].status = "Verified";
+            saveState();
+            renderOwnerDashboard();
+            showToast("प्रॉपर्टी सत्यापित कर दी गई!");
+        }
+
+        function deleteProperty(idx) {
+            if (confirm("क्या आप इसे हटाना चाहते हैं?")) {
+                appState.properties.splice(idx, 1);
+                saveState();
+                renderOwnerDashboard();
+            }
+        }
+
+        function saveGoogleSheetUrl() {
+            appState.sheetUrl = document.getElementById('googleSheetUrlInput').value.trim();
+            saveState();
+            showToast("Google Sheet URL सुरक्षित हो गया!");
+        }
+
+        function syncToGoogleSheet(actionType, payload) {
+            if (!appState.sheetUrl) return;
+            fetch(appState.sheetUrl, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: actionType, data: payload })
+            }).catch(() => {});
+        }
+
+        document.getElementById('ownerPinInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') verifyOwnerPin();
+        });
+
+        if (localStorage.getItem('biharBhumiTheme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            updateThemeButtonUI(true);
+        } else {
+            updateThemeButtonUI(false);
+        }
+
+        const savedLang = localStorage.getItem('biharBhumiLang') || 'hi';
+        document.getElementById('languageSelector').value = savedLang;
+        if (savedLang !== 'hi') changeLanguage(savedLang);
+
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+        lucide.createIcons();
+        initDropdowns();
+        updateHero();
+        document.getElementById('pfDistrict').innerHTML = document.getElementById('regDistrict').innerHTML;
+        renderPublicProperties();
+        calculateRegistryFee();
+    </script>
+</body>
+</html>

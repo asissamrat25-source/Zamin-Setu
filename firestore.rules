@@ -1,0 +1,292 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn() &&
+        ('email' in request.auth.token) &&
+        request.auth.token.email == 'asissamrat25@gmail.com' &&
+        ('email_verified' in request.auth.token) &&
+        request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() ||
+        (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // --- VALIDATION BLUEPRINTS ---
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 80 &&
+        data.phone is string && data.phone.size() <= 20 &&
+        data.email is string && data.email.size() <= 120 &&
+        data.district is string && data.district.size() >= 1 && data.district.size() <= 80 &&
+        data.userRole in ['BUYER', 'SELLER', 'DEALER', 'BOTH'] &&
+        data.address is string && data.address.size() <= 200 &&
+        data.about is string && data.about.size() <= 400 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSavedProperty(data) {
+      return data.propertyId is string && data.propertyId.size() >= 1 && data.propertyId.size() <= 128 &&
+        data.propertyTitle is string && data.propertyTitle.size() >= 1 && data.propertyTitle.size() <= 160 &&
+        data.district is string && data.district.size() >= 1 && data.district.size() <= 80 &&
+        data.priceText is string && data.priceText.size() >= 1 && data.priceText.size() <= 40 &&
+        data.areaText is string && data.areaText.size() >= 1 && data.areaText.size() <= 60 &&
+        data.savedAt is timestamp && data.savedAt <= request.time;
+    }
+
+    function isValidPropertyListing(data) {
+      return data.sellerId is string && data.sellerId.size() >= 1 && data.sellerId.size() <= 128 &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 160 &&
+        data.propertyType is string && data.propertyType.size() >= 1 && data.propertyType.size() <= 50 &&
+        data.facing is string && data.facing.size() <= 40 &&
+        data.district is string && data.district.size() >= 1 && data.district.size() <= 80 &&
+        data.subdivision is string && data.subdivision.size() <= 80 &&
+        data.block is string && data.block.size() <= 80 &&
+        data.mauja is string && data.mauja.size() <= 80 &&
+        data.khata is string && data.khata.size() <= 40 &&
+        data.khesra is string && data.khesra.size() <= 40 &&
+        data.areaText is string && data.areaText.size() >= 1 && data.areaText.size() <= 60 &&
+        data.priceText is string && data.priceText.size() >= 1 && data.priceText.size() <= 40 &&
+        data.priceNumeric is int && data.priceNumeric >= 0 && data.priceNumeric <= 100000000000 &&
+        data.negotiable is bool &&
+        data.roadDistance is string && data.roadDistance.size() <= 80 &&
+        data.roadType is string && data.roadType.size() <= 60 &&
+        data.roadWidth is string && data.roadWidth.size() <= 40 &&
+        data.pathAccess is string && data.pathAccess.size() <= 80 &&
+        data.landmark is string && data.landmark.size() <= 160 &&
+        data.amenities is list && data.amenities.size() <= 10 &&
+        (data.amenities.size() == 0 || data.amenities[0] is string) &&
+        data.boundaryNorth is string && data.boundaryNorth.size() <= 80 &&
+        data.boundarySouth is string && data.boundarySouth.size() <= 80 &&
+        data.boundaryEast is string && data.boundaryEast.size() <= 80 &&
+        data.boundaryWest is string && data.boundaryWest.size() <= 80 &&
+        data.notes is string && data.notes.size() <= 500 &&
+        data.mapLink is string && data.mapLink.size() <= 300 &&
+        data.sellerName is string && data.sellerName.size() >= 1 && data.sellerName.size() <= 80 &&
+        data.sellerPhone is string && data.sellerPhone.size() >= 7 && data.sellerPhone.size() <= 20 &&
+        data.status in ['PENDING', 'VERIFIED', 'REJECTED', 'SOLD'] &&
+        data.rejectReason is string && data.rejectReason.size() <= 250 &&
+        data.verifiedChecksCount is int && data.verifiedChecksCount >= 0 && data.verifiedChecksCount <= 6 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidBuyerLead(data) {
+      return data.buyerId is string && data.buyerId.size() >= 1 && data.buyerId.size() <= 128 &&
+        data.sellerId is string && data.sellerId.size() >= 1 && data.sellerId.size() <= 128 &&
+        data.propertyId is string && data.propertyId.size() >= 1 && data.propertyId.size() <= 128 &&
+        data.propertyTitle is string && data.propertyTitle.size() >= 1 && data.propertyTitle.size() <= 160 &&
+        data.buyerName is string && data.buyerName.size() >= 1 && data.buyerName.size() <= 80 &&
+        data.buyerPhone is string && data.buyerPhone.size() >= 7 && data.buyerPhone.size() <= 20 &&
+        data.message is string && data.message.size() <= 300 &&
+        data.status in ['NEW', 'CONTACTED', 'CLOSED'] &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // --- 1. USERS COLLECTION (PII ISOLATED) ---
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        incoming().keys().hasAll([
+          'userId', 'fullName', 'phone', 'email', 'district', 'userRole',
+          'address', 'about', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'fullName', 'phone', 'email', 'district', 'userRole',
+          'address', 'about', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().userId == request.auth.uid &&
+        isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          isAdmin() ||
+          (
+            request.auth.uid == userId &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName', 'phone', 'email', 'district', 'userRole', 'address', 'about', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+
+      // Saved / Favorite Properties Subcollection
+      match /savedProperties/{propertyId} {
+        allow list: if isSignedIn() && request.auth.uid == userId;
+        allow get, delete: if isSignedIn() && isValidId(propertyId) && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+          isValidId(propertyId) &&
+          request.auth.uid == userId &&
+          incoming().keys().hasAll([
+            'propertyId', 'propertyTitle', 'district', 'priceText', 'areaText', 'savedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'propertyId', 'propertyTitle', 'district', 'priceText', 'areaText', 'savedAt'
+          ]) &&
+          incoming().propertyId == propertyId &&
+          isValidSavedProperty(incoming());
+
+        allow update: if false;
+      }
+    }
+
+    // --- 2. PROPERTIES COLLECTION (LAND MARKETPLACE) ---
+    match /properties/{propertyId} {
+      allow get: if isSignedIn() && isValidId(propertyId) &&
+        (existing().status == 'VERIFIED' || existing().sellerId == request.auth.uid || isAdmin());
+
+      allow list: if isSignedIn() &&
+        (existing().status == 'VERIFIED' || existing().sellerId == request.auth.uid || isBootstrappedAdmin());
+
+      allow create: if isSignedIn() &&
+        isValidId(propertyId) &&
+        incoming().keys().hasAll([
+          'sellerId', 'title', 'propertyType', 'facing', 'district', 'subdivision', 'block',
+          'mauja', 'khata', 'khesra', 'areaText', 'priceText', 'priceNumeric', 'negotiable',
+          'roadDistance', 'roadType', 'roadWidth', 'pathAccess', 'landmark', 'amenities',
+          'boundaryNorth', 'boundarySouth', 'boundaryEast', 'boundaryWest', 'notes', 'mapLink',
+          'sellerName', 'sellerPhone', 'status', 'rejectReason', 'verifiedChecksCount',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'sellerId', 'title', 'propertyType', 'facing', 'district', 'subdivision', 'block',
+          'mauja', 'khata', 'khesra', 'areaText', 'priceText', 'priceNumeric', 'negotiable',
+          'roadDistance', 'roadType', 'roadWidth', 'pathAccess', 'landmark', 'amenities',
+          'boundaryNorth', 'boundarySouth', 'boundaryEast', 'boundaryWest', 'notes', 'mapLink',
+          'sellerName', 'sellerPhone', 'status', 'rejectReason', 'verifiedChecksCount',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().sellerId == request.auth.uid &&
+        incoming().rejectReason == '' &&
+        incoming().verifiedChecksCount == 0 &&
+        (
+          incoming().status == 'PENDING' ||
+          (incoming().status == 'VERIFIED' && isAdmin())
+        ) &&
+        isValidPropertyListing(incoming());
+
+      allow update: if isSignedIn() &&
+        isValidId(propertyId) &&
+        isValidPropertyListing(incoming()) &&
+        incoming().sellerId == existing().sellerId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          // Admin review & status moderation
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'rejectReason', 'verifiedChecksCount', 'updatedAt'
+            ])
+          ) ||
+          // Seller editing listing details before terminal SOLD state
+          (
+            existing().sellerId == request.auth.uid &&
+            existing().status != 'SOLD' &&
+            incoming().status == existing().status &&
+            incoming().rejectReason == existing().rejectReason &&
+            incoming().verifiedChecksCount == existing().verifiedChecksCount &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'priceText', 'priceNumeric', 'negotiable', 'notes', 'mapLink', 'updatedAt'
+            ])
+          ) ||
+          // Seller marking own verified listing as SOLD
+          (
+            existing().sellerId == request.auth.uid &&
+            existing().status == 'VERIFIED' &&
+            incoming().status == 'SOLD' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isSignedIn() && isValidId(propertyId) &&
+        (existing().sellerId == request.auth.uid || isAdmin());
+    }
+
+    // --- 3. BUYER LEADS / INQUIRIES COLLECTION ---
+    match /leads/{leadId} {
+      allow get: if isSignedIn() && isValidId(leadId) &&
+        (existing().buyerId == request.auth.uid || existing().sellerId == request.auth.uid || isAdmin());
+
+      allow list: if isSignedIn() &&
+        (existing().buyerId == request.auth.uid || existing().sellerId == request.auth.uid || isBootstrappedAdmin());
+
+      allow create: if isSignedIn() &&
+        isValidId(leadId) &&
+        incoming().keys().hasAll([
+          'buyerId', 'sellerId', 'propertyId', 'propertyTitle',
+          'buyerName', 'buyerPhone', 'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'buyerId', 'sellerId', 'propertyId', 'propertyTitle',
+          'buyerName', 'buyerPhone', 'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().buyerId == request.auth.uid &&
+        incoming().status == 'NEW' &&
+        isValidBuyerLead(incoming()) &&
+        exists(/databases/$(database)/documents/properties/$(incoming().propertyId)) &&
+        get(/databases/$(database)/documents/properties/$(incoming().propertyId)).data.sellerId == incoming().sellerId;
+
+      allow update: if isSignedIn() &&
+        isValidId(leadId) &&
+        isValidBuyerLead(incoming()) &&
+        incoming().buyerId == existing().buyerId &&
+        incoming().sellerId == existing().sellerId &&
+        incoming().propertyId == existing().propertyId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          isAdmin() ||
+          (
+            existing().sellerId == request.auth.uid &&
+            existing().status != 'CLOSED' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isSignedIn() && isValidId(leadId) &&
+        (existing().buyerId == request.auth.uid || isAdmin());
+    }
+
+    // --- 4. ADMINS REGISTRY (SERVER-MANAGED ONLY) ---
+    match /admins/{adminId} {
+      allow read, write: if false;
+    }
+  }
+}
